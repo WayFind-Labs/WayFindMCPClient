@@ -14,6 +14,8 @@ Typed agent/MCP clients now call both internal routes and reject missing
 receipts; see the current plan for remaining conversation work.
 Distinct report-only prompts and draft state now exist behind the default-off
 `ENABLE_REPORT_ONLY_INTAKES` flag. Do not treat the cards as enabled yet.
+Report-only safety interruptions are routed through the new structured
+extractor and answered without discarding the draft.
 
 ## One-service Render demo option
 

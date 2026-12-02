@@ -122,7 +122,7 @@ async def test_report_only_llm_uses_current_question_without_inventing_other_fie
     llm = WayfindLLM(provider="groq", api_key="")
     llm._llm = SimpleNamespace(with_structured_output=lambda *_args, **_kwargs: SimpleNamespace(ainvoke=invoke))
     result = await llm.extract_report_only("missing", {}, "Synthetic Karachi park", "last_seen_location")
-    assert result == {"last_seen_location": "Synthetic Karachi park", "_unknown_fields": []}
+    assert result == {"last_seen_location": "Synthetic Karachi park", "_unknown_fields": [], "_safety_topic": "none"}
     assert captured[0]["role"] == "system"
     assert "Current question field: last_seen_location" in captured[0]["content"]
     assert captured[1] == {"role": "user", "content": "Synthetic Karachi park"}
@@ -150,3 +150,18 @@ async def test_unknown_child_name_requests_description_and_correction_updates_dr
     state.update(user_prompt="Actually, a red shirt", agent_events=[])
     corrected = await report_only_intake(state)
     assert corrected["report_only_draft"]["child_description"] == "Child with a red shirt"
+
+
+@pytest.mark.asyncio
+async def test_safety_interruption_answers_and_preserves_active_question():
+    set_llm(MagicMock(extract_report_only=AsyncMock(return_value={
+        "_unknown_fields": [], "_safety_topic": "photo",
+    })))
+    state = initial_state("synthetic-safety")
+    state.update(intent=Intent.MISSING_CHILD, user_prompt="Should I post a photo?",
+                 report_only_kind="missing", report_only_draft_id="draft-4",
+                 report_only_last_question="last_seen_location", report_only_draft={})
+    result = await report_only_intake(state)
+    assert "do not post" in result["agent_events"][0]["content"]
+    assert "Where was the child last seen?" in result["agent_events"][0]["content"]
+    assert result["report_only_last_question"] == "last_seen_location"

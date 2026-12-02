@@ -59,6 +59,13 @@ QUESTIONS = {
     },
 }
 
+SAFETY_REPLIES = {
+    "emergency": "If a child is in immediate danger or hurt, call Karachi police at 15 or rescue at 1122 now. You can return to this draft when safe.",
+    "photo": "Please do not post a child's photo or identifying details online. Give details directly to the police when you call 15.",
+    "private_transport": "Keep a found child in a visible public place. Do not take them to a private home or car; call police at 15 for help.",
+    "other": "For urgent child safety help in Karachi, call police at 15. Wayfind cannot dispatch help or monitor this chat.",
+}
+
 
 def _kind(state: WayfindState) -> str:
     return "registration" if state.get("intent") == Intent.REGISTER_CHILD else "missing"
@@ -162,12 +169,14 @@ async def report_only_intake(state: WayfindState) -> dict[str, Any]:
             draft["age_unknown"] = True
 
     prompt = state.get("user_prompt") or ""
+    safety_topic = "none"
     if prompt.strip() and not form.get("_report_only_skip"):
         llm = get_llm()
         if llm is None:
             return {"agent_events": existing_events + [{"type": "error", "message": "The conversation service is unavailable. Please try again."}]}
         try:
             updates = await llm.extract_report_only(kind, draft, prompt, state.get("report_only_last_question"))
+            safety_topic = updates.pop("_safety_topic", "none")
             for unknown in updates.pop("_unknown_fields", []):
                 if unknown not in skipped:
                     skipped.append(unknown)
@@ -190,6 +199,8 @@ async def report_only_intake(state: WayfindState) -> dict[str, Any]:
     }
     if field:
         message = QUESTIONS[kind][field]
+        if safety_topic in SAFETY_REPLIES:
+            message = f"{SAFETY_REPLIES[safety_topic]}\n\n{message}"
         if kind == "missing" and not state.get("report_only_safety_delivered"):
             message = (
                 "If the child may be in danger, call Karachi police at 15 now. "

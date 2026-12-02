@@ -22,6 +22,9 @@ by default, so existing public sessions still see the deferred message.
 The branch bypasses the legacy missing-child search and guardian registration
 stubs. An authenticated session snapshot restores its latest question,
 review or receipt without returning raw state.
+The structured Groq extractor supplies explicit facts, unknown field names
+and a safety topic for a turn. The node merges corrections, keeps a skipped
+field list, and responds to safety topics without invoking candidate search.
 
 ## Single-container prototype package
 

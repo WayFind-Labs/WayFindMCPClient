@@ -24,6 +24,10 @@ questions, confirmation and receipt events, and restart snapshots. The path
 is behind `ENABLE_REPORT_ONLY_INTAKES=false` until the frontend and broader
 conversation checks pass. The older search and guardian graph branches remain
 disabled for public sessions.
+The report-only extractor now classifies safety interruptions with Groq; the
+agent answers common emergency, photo-sharing and private-transport questions
+without discarding the draft or moving to search. Frontend review/receipt
+actions and build-time-gated cards are implemented but not activated yet.
 
 ### 1. Shared durable intake contract
 

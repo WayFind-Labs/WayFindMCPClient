@@ -13,6 +13,9 @@ they reject gateway failures and never produce a synthetic receipt.
 The separate report-only LangGraph path is currently gated by
 `ENABLE_REPORT_ONLY_INTAKES=false`; its draft and receipt snapshot behavior is
 covered by tests. The public cards remain disabled until frontend verification.
+The Groq report-only extractor handles explicit facts, corrections, unknown
+answers and narrow safety-topic classification; short grounded safety replies
+keep the current draft open.
 
 ## Single-container prototype (one Render Free web service)
 

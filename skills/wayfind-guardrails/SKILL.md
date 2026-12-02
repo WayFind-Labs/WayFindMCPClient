@@ -18,6 +18,8 @@ tool searches, matches, alerts authorities, or exposes contact information.
 verified. The agent's missing-child and registration roles are in
 `agent/nodes/report_only_intake.py`; they make no automatic authority,
 monitoring, identity or match claim. A confirmed draft is the only write path.
+Groq classifies report-only safety interruptions into narrow topics; the
+agent responds with reviewed short actions and keeps the draft question open.
 
 ## Single-container demo boundary
 
