@@ -8,6 +8,15 @@ description: >
 
 # Wayfind — Master Architecture Reference
 
+## Report-only connector — 2 December 2026
+
+`schemas/report_intake.py` mirrors the gateway's versioned wire fields.
+`PostgresClient` sends the two intakes to `/api/internal/intake/missing` and
+`/api/internal/intake/registration` with the shared internal key. FastMCP tools
+and `WayfindMCPClient` expose typed receipts to the agent and fail closed on
+missing or invalid responses. These are backend connections, not enabled
+public journeys. Keep legacy search/guardian stubs gated.
+
 ## Single-container prototype package
 
 `render-single.yaml` selects `Dockerfile.single` for one free Render web

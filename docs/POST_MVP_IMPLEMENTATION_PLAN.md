@@ -24,6 +24,7 @@ until the full path is verified.
 - [x] Define versioned `MissingChildReportV1` and `AdvanceChildRegistrationV1` contracts. Include reporter/guardian name and phone, child description, location and time where relevant, confirmation, idempotency key, receipt and timestamp. Mark optional/unknown fields explicitly.
 - [x] Add independent Neon tables and migrations with unique submission IDs and private payloads. A report must survive restart and a retry must return the same receipt. Fail closed if storage is unavailable.
 - [x] Provide authenticated internal submit/readback endpoints for the agent. Never expose a public list of reports, guardian contacts, or registered children.
+- [x] Wire typed agent/MCP submission clients to both private gateway routes. A gateway error or malformed response must fail closed without inventing a receipt.
 
 ### 2. Missing-child reporting journey
 

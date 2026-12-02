@@ -19,6 +19,7 @@ from app.config import get_settings
 from schemas.candidates import Candidate, CandidateSearchResult
 from schemas.case import CaseStatusResult, FoundChildSubmissionResult
 from schemas.child import ChildSearchCriteria, FoundChildReport
+from schemas.report_intake import AdvanceChildRegistrationV1, IntakeReceipt, MissingChildReportV1
 
 logger = logging.getLogger(__name__)
 
@@ -104,6 +105,26 @@ class PostgresClient:
         response = await client.post("/api/internal/children/found", json=report_dict)
         response.raise_for_status()
         return FoundChildSubmissionResult.model_validate(response.json())
+
+    async def submit_missing_report(self, report: MissingChildReportV1) -> IntakeReceipt:
+        """Record a missing-child report; a gateway receipt requires a DB commit."""
+        if not self.base_url:
+            raise RuntimeError("POSTGRES_SERVICE_URL is required for missing-child reports")
+        response = await self._get_client().post(
+            "/api/internal/intake/missing", json=report.model_dump(mode="json")
+        )
+        response.raise_for_status()
+        return IntakeReceipt.model_validate(response.json())
+
+    async def submit_advance_registration(self, report: AdvanceChildRegistrationV1) -> IntakeReceipt:
+        """Record a safe advance registration without activating search."""
+        if not self.base_url:
+            raise RuntimeError("POSTGRES_SERVICE_URL is required for advance registrations")
+        response = await self._get_client().post(
+            "/api/internal/intake/registration", json=report.model_dump(mode="json")
+        )
+        response.raise_for_status()
+        return IntakeReceipt.model_validate(response.json())
 
     async def get_public_case_status(
         self,

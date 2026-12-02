@@ -1,7 +1,7 @@
 """
 mcp_client/client.py
 Wayfind MCP Client — manages connection to the FastMCP tool server and exposes
-strongly-typed methods matching the 6 Wayfind MCP tools.
+strongly-typed methods matching the Wayfind MCP tools.
 
 Tools wrapped:
   1. search_child_records       -> CandidateSearchResult
@@ -10,6 +10,8 @@ Tools wrapped:
   4. search_support             -> SupportResult
   5. get_guidance               -> GuidanceResult
   6. get_case_status            -> CaseStatusResult
+  7. submit_missing_child_report -> IntakeReceipt
+  8. submit_advance_registration -> IntakeReceipt
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from schemas.child import ChildSearchCriteria, FoundChildReport
 from schemas.guidance import GuidanceResult
 from schemas.image import ImageMatchResult
 from schemas.location import Location
+from schemas.report_intake import AdvanceChildRegistrationV1, IntakeReceipt, MissingChildReportV1
 from schemas.support import SupportLocation, SupportResult
 
 logger = logging.getLogger(__name__)
@@ -173,6 +176,26 @@ class WayfindMCPClient:
                     pass
 
         raise RuntimeError("Found-child submission did not return a valid backend receipt")
+
+    async def submit_missing_child_report(self, report: MissingChildReportV1) -> IntakeReceipt:
+        raw = await self._call_tool("submit_missing_child_report", {"report": report.model_dump(mode="json")})
+        if isinstance(raw, IntakeReceipt):
+            return raw
+        if isinstance(raw, dict):
+            return IntakeReceipt.model_validate(raw)
+        if isinstance(raw, str):
+            return IntakeReceipt.model_validate_json(raw)
+        raise RuntimeError("Missing-child submission did not return a valid backend receipt")
+
+    async def submit_advance_registration(self, report: AdvanceChildRegistrationV1) -> IntakeReceipt:
+        raw = await self._call_tool("submit_advance_registration", {"report": report.model_dump(mode="json")})
+        if isinstance(raw, IntakeReceipt):
+            return raw
+        if isinstance(raw, dict):
+            return IntakeReceipt.model_validate(raw)
+        if isinstance(raw, str):
+            return IntakeReceipt.model_validate_json(raw)
+        raise RuntimeError("Advance registration did not return a valid backend receipt")
 
     # ── Tool 4: search_support ────────────────────────────────────────────────
 

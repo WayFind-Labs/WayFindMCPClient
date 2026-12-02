@@ -8,6 +8,8 @@ gateway backend foundation is committed, but the missing-child and advance
 registration cards remain disabled until their full conversation, confirmation,
 receipt and browser tests pass. Existing seeded search and guardian stubs are
 not live report paths.
+Typed MCP and HTTP clients can now submit either report to the private gateway;
+they reject gateway failures and never produce a synthetic receipt.
 
 ## Single-container prototype (one Render Free web service)
 

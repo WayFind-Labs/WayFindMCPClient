@@ -10,6 +10,8 @@ Historical phase labels below include disabled stubs and do not mark those
 journeys as ready. The gateway now has private report-only contracts, tables,
 and internal routes; the public cards remain disabled until the agent and
 frontend flows are complete and verified.
+Typed agent/MCP clients now call both internal routes and reject missing
+receipts; see the current plan for remaining conversation work.
 
 ## One-service Render demo option
 

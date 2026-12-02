@@ -7,6 +7,14 @@ description: >
 
 # Wayfind — Safety, Privacy & Operational Guardrails
 
+## Report-only connector boundary — 2 December 2026
+
+The two new MCP tools submit missing-child reports and advance registrations
+only to authenticated private gateway routes. Their receipts require a real
+database commit; no mock fallback may claim a saved record. The public cards
+remain disabled while the conversation and review flows are unfinished. Neither
+tool searches, matches, alerts authorities, or exposes contact information.
+
 ## Single-container demo boundary
 
 `Dockerfile.single` exposes only the Next.js port; MCP, agent, and gateway bind
