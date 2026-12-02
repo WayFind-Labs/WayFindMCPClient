@@ -8,12 +8,12 @@ advance-registration journeys, then biometric foundation, initial matching,
 matching improvement, review and added capabilities, and public launch.
 Historical phase labels below include disabled stubs and do not mark those
 journeys as ready. The gateway now has private report-only contracts, tables,
-and internal routes; the public cards remain disabled until the agent and
-frontend flows are complete and verified.
+and internal routes; the public report-only cards are enabled in Docker and
+Render builds after agent, frontend, and full-stack verification.
 Typed agent/MCP clients now call both internal routes and reject missing
-receipts; see the current plan for remaining conversation work.
-Distinct report-only prompts and draft state now exist behind the default-off
-`ENABLE_REPORT_ONLY_INTAKES` flag. Do not treat the cards as enabled yet.
+receipts; see the current plan for extraction refinement and later phases.
+Distinct report-only prompts and draft state exist behind
+`ENABLE_REPORT_ONLY_INTAKES`, default off locally and on in deployment configs.
 Report-only safety interruptions are routed through the new structured
 extractor and answered without discarding the draft.
 

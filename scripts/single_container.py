@@ -101,6 +101,7 @@ def main() -> int:
             LLM_PROVIDER="groq", SESSION_BACKEND="redis", MCP_TRANSPORT="sse",
             MCP_SERVER_URL="http://127.0.0.1:9000/sse",
             POSTGRES_SERVICE_URL="http://127.0.0.1:8001", ENABLE_DEFERRED_FEATURES="false",
+            ENABLE_REPORT_ONLY_INTAKES="true",
         )
         start("agent", [agent_python, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000"], agent_dir, agent_env)
         wait_for_port("agent", 8000)

@@ -169,19 +169,19 @@ class _FoundChildLLM(BaseModel):
 class _ReportOnlyLLM(BaseModel):
     """Facts explicitly supplied in one missing/registration conversation turn."""
 
-    child_name: str | None = None
-    child_description: str | None = None
-    last_seen_location: str | None = None
-    last_seen_time_description: str | None = None
-    relationship_to_child: str | None = None
-    reporter_name: str | None = None
-    reporter_phone: str | None = None
-    age: int | None = None
-    clothing: str | None = None
-    identifying_features: str | None = None
-    guardian_name: str | None = None
-    guardian_phone: str | None = None
-    child_age: int | None = None
+    child_name: str | None = Field(default=None, description="Name explicitly given for the child, never the reporting adult.")
+    child_description: str | None = Field(default=None, description="Description of the child if their name is unknown.")
+    last_seen_location: str | None = Field(default=None, description="Place where the missing child was last seen.")
+    last_seen_time_description: str | None = Field(default=None, description="User's words for when the missing child was last seen, including approximate or relative time.")
+    relationship_to_child: str | None = Field(default=None, description="Reporting adult's explicit relationship, such as parent or guardian.")
+    reporter_name: str | None = Field(default=None, description="Reporting adult's own full name, never the child's name.")
+    reporter_phone: str | None = Field(default=None, description="Reporting adult's own phone number, never a number for the child.")
+    age: int | None = Field(default=None, description="Missing child's explicitly stated age in years.")
+    clothing: str | None = Field(default=None, description="Missing child's clothing explicitly described.")
+    identifying_features: str | None = Field(default=None, description="Child's explicitly described distinguishing physical features.")
+    guardian_name: str | None = Field(default=None, description="Advance registration guardian's own full name.")
+    guardian_phone: str | None = Field(default=None, description="Advance registration guardian's own phone number.")
+    child_age: int | None = Field(default=None, description="Advance registration child's explicitly stated age in years.")
     unknown_fields: list[str] = Field(default_factory=list)
     safety_topic: Literal["none", "emergency", "photo", "private_transport", "other"] = "none"
 
@@ -282,7 +282,8 @@ class WayfindLLM:
             {"child_name", "guardian_name", "guardian_phone", "child_age", "identifying_features"}
         )
         prompt_text = (
-            ROLE_PROMPTS[kind] + "\n\nExtract only explicit facts from the latest user reply. "
+            ROLE_PROMPTS[kind] + "\n\nExtract ALL explicit facts from the latest user reply, "
+            "even if the reply supplies several fields while answering one question. "
             "An answer to the current question may fill that field even when terse. "
             "Corrected facts replace prior facts. Return null for unmentioned fields. "
             "Do not infer a guardian's identity, phone, relationship, or child's name. "

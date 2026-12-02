@@ -18,7 +18,7 @@ missing or invalid responses. These are backend connections, not enabled
 public journeys. Keep legacy search/guardian stubs gated.
 The new `report_only_intake` graph branch owns private draft, question,
 confirmation and receipt state in Redis. `ENABLE_REPORT_ONLY_INTAKES` is off
-by default, so existing public sessions still see the deferred message.
+by default locally and on in Docker and Render deployment configs.
 The branch bypasses the legacy missing-child search and guardian registration
 stubs. An authenticated session snapshot restores its latest question,
 review or receipt without returning raw state.

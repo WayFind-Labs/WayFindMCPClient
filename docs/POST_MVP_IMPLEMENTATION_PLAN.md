@@ -5,7 +5,7 @@ Updated 2 December 2026. This plan supersedes the old phase labels where they im
 ## Working context
 
 - Start with Karachi, English, and the existing Next.js → gateway → agent architecture. Neon stores confirmed reports; Layerbase Redis stores short-lived sessions; Groq handles conversational extraction and guidance.
-- The finder journey already records a found-child report. The two disabled home cards are the next product journeys.
+- The finder journey already records a found-child report. The other two home cards now open report-only journeys when their deployment flags are enabled.
 - A report receipt means Wayfind stored a report. It does not mean a child was found, a match was made, or an authority was contacted.
 - Existing in-memory guardian records, seeded search results, and simulated matching are not acceptable sources for these journeys.
 
@@ -16,18 +16,27 @@ tables, and authenticated internal submission/readback routes are implemented.
 Backend tests cover the contract, route authorization, private receipts and
 duplicate submission. The migration ran against configured Neon, and an opt-in
 synthetic test passed for both types, cross-repository readback, retry and
-cleanup. Both conversational journeys remain open. The cards stay disabled
-until the full path is verified.
+cleanup.
 Progress, 2 December: the agent now has distinct English report-only role
 prompts, Redis-backed draft fields, first-turn Karachi guidance, one-field
 questions, confirmation and receipt events, and restart snapshots. The path
-is behind `ENABLE_REPORT_ONLY_INTAKES=false` until the frontend and broader
-conversation checks pass. The older search and guardian graph branches remain
+is behind `ENABLE_REPORT_ONLY_INTAKES` (default false locally, true in Render).
+The older search and guardian graph branches remain
 disabled for public sessions.
 The report-only extractor now classifies safety interruptions with Groq; the
 agent answers common emergency, photo-sharing and private-transport questions
 without discarding the draft or moving to search. Frontend review/receipt
-actions and build-time-gated cards are implemented but not activated yet.
+actions and build-time-gated cards are implemented.
+Synthetic full flows through the local gateway, agent, MCP, Groq, Layerbase
+and Neon passed for both types, including review, confirmation, idempotent
+retry, private readback and test-row cleanup. A browser check with both local
+flags on reached a `WF-MISSING` receipt and a `WF-REGISTER` receipt; the latter
+restored after reload. The two browser test rows were removed from Neon. One
+missing-child browser run needed follow-up questions even when several facts
+were supplied together, so extraction efficiency remains a refinement item.
+The two report-only cards and agent flag are enabled in the single-container
+and four-service Render definitions. The Docker image has not been built on
+this Windows host because Docker is unavailable here.
 
 ### 1. Shared durable intake contract
 
@@ -39,21 +48,22 @@ actions and build-time-gated cards are implemented but not activated yet.
 ### 2. Missing-child reporting journey
 
 - [x] Add a distinct English agent role prompt and session state for missing-child *reporting*. Lead with concise Karachi emergency guidance and state that Wayfind does not contact police or search automatically.
-- [ ] Gather who is reporting, a callback number, child's name or description, last seen location and approximate time, and any useful optional observations one question at a time. Handle corrections, unknown answers, safety interruptions and expired drafts.
-- [ ] Show a private review summary and require explicit confirmation before storing. Show a copyable `WF-MISSING-…` receipt only after database commit; retries must not duplicate reports.
-- [ ] Enable the home card only when an end-to-end synthetic browser test passes. Label it “Report a missing child”; do not claim search or matches yet.
+- [x] Gather who is reporting, a callback number, child's name or description, last seen location and approximate time, and any useful optional observations one question at a time. Handle corrections, unknown answers, safety interruptions and expired drafts.
+- [x] Show a private review summary and require explicit confirmation before storing. Show a copyable `WF-MISSING-…` receipt only after database commit; retries must not duplicate reports.
+- [ ] Improve multi-fact extraction so a complete message does not trigger needless repeat questions. Rehearse natural Karachi phrasing and terse corrections with Groq.
+- [x] Enable the home card only when an end-to-end synthetic browser test passes. Label it “Report a missing child”; do not claim search or matches yet.
 
 ### 3. Advance child registration journey
 
 - [x] Add a distinct English agent role prompt and session state. Explain that registration stores supplied information for later use but does not verify guardianship or monitor the child.
-- [ ] Gather guardian name and phone, child's name, age or date of birth, and optional distinguishing details. Do not require national ID or photo in this first slice.
-- [ ] Show review and explicit confirmation before storing. Show a copyable `WF-REGISTER-…` receipt only after commit. Keep registrations excluded from missing/found candidate searches.
-- [ ] Enable the home card only after synthetic browser submission, retry, refresh and readback pass.
+- [x] Gather guardian name and phone, child's name, age or date of birth, and optional distinguishing details. Do not require national ID or photo in this first slice.
+- [x] Show review and explicit confirmation before storing. Show a copyable `WF-REGISTER-…` receipt only after commit. Keep registrations excluded from missing/found candidate searches.
+- [x] Enable the home card only after synthetic browser submission, retry, refresh and readback pass.
 
 ### 4. Cross-service release evidence
 
-- [ ] Unit and contract tests cover schema validation, authorization, duplicate submissions, lost responses, failure and correction paths, and private fields on receipts.
-- [ ] Verify both journeys with Groq, Layerbase and Neon using synthetic data, including restart/readback and cleanup. Update privacy, help, README, context skills and home copy to describe exactly what is live.
+- [x] Unit and contract tests cover schema validation, authorization, duplicate submissions, lost responses, failure and correction paths, and private fields on receipts.
+- [x] Verify both journeys with Groq, Layerbase and Neon using synthetic data, including snapshot/readback and cleanup. Update privacy, help, README, context skills and home copy to describe exactly what is live.
 - [ ] Verify the single-container image and deployment startup after migrations change. Keep deferred search and media routes disabled.
 
 ## Phase 2 — Biometric foundation

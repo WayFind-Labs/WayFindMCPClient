@@ -13,6 +13,8 @@ services:
     envVars:
       - key: NEXT_PUBLIC_USE_SAME_ORIGIN_API
         value: "true"
+      - key: NEXT_PUBLIC_ENABLE_REPORT_ONLY_INTAKES
+        value: "true"
       - key: BACKEND_INTERNAL_HOSTPORT
         fromService:
           type: pserv
@@ -83,6 +85,8 @@ services:
         value: sse
       - key: ENABLE_DEFERRED_FEATURES
         value: "false"
+      - key: ENABLE_REPORT_ONLY_INTAKES
+        value: "true"
 
   - type: pserv
     name: wayfind-prototype-mcp

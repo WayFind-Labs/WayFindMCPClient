@@ -30,3 +30,5 @@ services:
         value: "[]"
       - key: ENABLE_DEFERRED_FEATURES
         value: "false"
+      - key: ENABLE_REPORT_ONLY_INTAKES
+        value: "true"

@@ -12,10 +12,10 @@ description: >
 The two new MCP tools submit missing-child reports and advance registrations
 only to authenticated private gateway routes. Their receipts require a real
 database commit; no mock fallback may claim a saved record. The public cards
-remain disabled while the conversation and review flows are unfinished. Neither
+are enabled in Docker and Render builds after synthetic full-flow verification. Neither
 tool searches, matches, alerts authorities, or exposes contact information.
-`ENABLE_REPORT_ONLY_INTAKES` defaults to false until both public journeys are
-verified. The agent's missing-child and registration roles are in
+`ENABLE_REPORT_ONLY_INTAKES` defaults to false locally and is true in the
+deployment configs. The agent's missing-child and registration roles are in
 `agent/nodes/report_only_intake.py`; they make no automatic authority,
 monitoring, identity or match claim. A confirmed draft is the only write path.
 Groq classifies report-only safety interruptions into narrow topics; the

@@ -4,18 +4,19 @@
 
 The [post-prototype implementation plan](docs/POST_MVP_IMPLEMENTATION_PLAN.md)
 tracks the two report-only journeys before biometric and matching work. The
-gateway backend foundation is committed, but the missing-child and advance
-registration cards remain disabled until their full conversation, confirmation,
-receipt and browser tests pass. Existing seeded search and guardian stubs are
-not live report paths.
+missing-child and advance-registration cards are enabled in Docker and Render
+builds after synthetic browser and full-stack tests passed. Existing seeded
+search and guardian stubs are not live report paths.
 Typed MCP and HTTP clients can now submit either report to the private gateway;
 they reject gateway failures and never produce a synthetic receipt.
-The separate report-only LangGraph path is currently gated by
-`ENABLE_REPORT_ONLY_INTAKES=false`; its draft and receipt snapshot behavior is
-covered by tests. The public cards remain disabled until frontend verification.
+The separate report-only LangGraph path is gated by
+`ENABLE_REPORT_ONLY_INTAKES` (default false locally, true in the deployment
+configs); its draft and receipt snapshot behavior is covered by tests.
 The Groq report-only extractor handles explicit facts, corrections, unknown
 answers and narrow safety-topic classification; short grounded safety replies
-keep the current draft open.
+keep the current draft open. The extractor asks Groq for all explicit facts in
+one reply. A natural report can still need follow-up questions if facts are
+ambiguous or the model misses one.
 
 ## Single-container prototype (one Render Free web service)
 
@@ -24,7 +25,7 @@ keep the current draft open.
 frontend and gateway Git submodules with the agent and runs the Next.js web
 server, gateway, agent, and MCP server in one container. The three Python
 services bind only to `127.0.0.1`; Next.js alone listens on Render's public
-`PORT`. The gateway runs the found-report migration against Neon before any
+`PORT`. The gateway runs the found-report and report-only migrations against Neon before any
 service starts. Layerbase Redis and Groq remain external.
 
 In Render, create a **new Blueprint** from the `feat/single-container-render`
@@ -61,7 +62,7 @@ service. No credentials are stored in the image or Git history.
 repositories. The Next.js web service is public. The gateway, agent, and MCP
 server are private services on Render's network. The web app forwards `/api/*`
 to the gateway, so the browser uses one origin. The gateway applies the
-idempotent found-report migration at startup. Neon PostgreSQL and Layerbase
+idempotent found-report and report-only migrations at startup. Neon PostgreSQL and Layerbase
 Redis remain external managed services.
 
 Create a Render Blueprint from the branch containing `render.yaml`.
