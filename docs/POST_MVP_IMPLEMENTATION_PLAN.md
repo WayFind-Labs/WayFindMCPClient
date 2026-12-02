@@ -54,6 +54,7 @@ until the full path is verified.
 ## Phase 3 — Initial matching
 
 - [ ] Build real candidate retrieval from active missing and found reports. Keep advance registrations out until an authorized guardian activates a missing report. No seeded demo cases in production paths.
+- [ ] If a separate recent-case store is needed for fast candidate retrieval, keep it to approximately one month and preserve the durable report as the source of truth. Measure retrieval needs before adding another database.
 - [ ] Add deterministic evidence scoring and a limited biometric comparison over shortlisted candidates. Persist evidence and uncertainty. Never turn absent attributes or zero scores into confidence.
 - [ ] Route potential matches to an authorized human decision; no automatic contact disclosure, location disclosure or reunification claim. Test false positives, false negatives and stale cases.
 
