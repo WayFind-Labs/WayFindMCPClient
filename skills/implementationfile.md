@@ -1,5 +1,16 @@
 # Wayfind — Master Implementation Plan
 
+## Current post-prototype execution plan (2 December 2026)
+
+See [`docs/POST_MVP_IMPLEMENTATION_PLAN.md`](../docs/POST_MVP_IMPLEMENTATION_PLAN.md)
+for the current checked implementation order: durable missing-child report and
+advance-registration journeys, then biometric foundation, initial matching,
+matching improvement, review and added capabilities, and public launch.
+Historical phase labels below include disabled stubs and do not mark those
+journeys as ready. The gateway now has private report-only contracts, tables,
+and internal routes; the public cards remain disabled until the agent and
+frontend flows are complete and verified.
+
 ## One-service Render demo option
 
 `Dockerfile.single` builds the frontend and gateway pinned Git submodules with

@@ -1,5 +1,14 @@
 # WayFindMCPClient
 
+## Current feature work
+
+The [post-prototype implementation plan](docs/POST_MVP_IMPLEMENTATION_PLAN.md)
+tracks the two report-only journeys before biometric and matching work. The
+gateway backend foundation is committed, but the missing-child and advance
+registration cards remain disabled until their full conversation, confirmation,
+receipt and browser tests pass. Existing seeded search and guardian stubs are
+not live report paths.
+
 ## Single-container prototype (one Render Free web service)
 
 [`render-single.yaml`](render-single.yaml) deploys

@@ -1,0 +1,76 @@
+# Wayfind implementation plan after the found-child prototype
+
+Updated 2 December 2026. This plan supersedes the old phase labels where they imply that demo stubs are working public features. The existing found-child conversation and durable report are the baseline.
+
+## Working context
+
+- Start with Karachi, English, and the existing Next.js → gateway → agent architecture. Neon stores confirmed reports; Layerbase Redis stores short-lived sessions; Groq handles conversational extraction and guidance.
+- The finder journey already records a found-child report. The two disabled home cards are the next product journeys.
+- A report receipt means Wayfind stored a report. It does not mean a child was found, a match was made, or an authority was contacted.
+- Existing in-memory guardian records, seeded search results, and simulated matching are not acceptable sources for these journeys.
+
+## Phase 1 — Accept missing-child reports and advance registrations
+
+Progress, 2 December: versioned backend contracts, separate idempotent Neon
+tables, and authenticated internal submission/readback routes are implemented.
+Backend tests cover the contract, route authorization, private receipts and
+duplicate submission. The live Neon migration/readback and both conversational
+journeys remain open. The cards stay disabled until the full path is verified.
+
+### 1. Shared durable intake contract
+
+- [ ] Define versioned `MissingChildReportV1` and `AdvanceChildRegistrationV1` contracts. Include reporter/guardian name and phone, child description, location and time where relevant, consent/confirmation, idempotency key, receipt and timestamp. Mark optional/unknown fields explicitly.
+- [ ] Add independent Neon tables and migrations with unique submission IDs and private payloads. A report must survive restart and a retry must return the same receipt. Fail closed if storage is unavailable.
+- [ ] Provide authenticated internal submit/readback endpoints for the agent. Never expose a public list of reports, guardian contacts, or registered children.
+
+### 2. Missing-child reporting journey
+
+- [ ] Add a distinct English agent role prompt and session state for missing-child *reporting*. Lead with concise Karachi emergency guidance and state that Wayfind does not contact police or search automatically.
+- [ ] Gather who is reporting, a callback number, child's name or description, last seen location and approximate time, and any useful optional observations one question at a time. Handle corrections, unknown answers, safety interruptions and expired drafts.
+- [ ] Show a private review summary and require explicit confirmation before storing. Show a copyable `WF-MISSING-…` receipt only after database commit; retries must not duplicate reports.
+- [ ] Enable the home card only when an end-to-end synthetic browser test passes. Label it “Report a missing child”; do not claim search or matches yet.
+
+### 3. Advance child registration journey
+
+- [ ] Add a distinct English agent role prompt and session state. Explain that registration stores supplied information for later use but does not verify guardianship or monitor the child.
+- [ ] Gather guardian name and phone, child's name, age or date of birth, and optional distinguishing details. Do not require national ID or photo in this first slice.
+- [ ] Show review and explicit confirmation before storing. Show a copyable `WF-REGISTER-…` receipt only after commit. Keep registrations excluded from missing/found candidate searches.
+- [ ] Enable the home card only after synthetic browser submission, retry, refresh and readback pass.
+
+### 4. Cross-service release evidence
+
+- [ ] Unit and contract tests cover schema validation, authorization, duplicate submissions, lost responses, failure and correction paths, and private fields on receipts.
+- [ ] Verify both journeys with Groq, Layerbase and Neon using synthetic data, including restart/readback and cleanup. Update privacy, help, README, context skills and home copy to describe exactly what is live.
+- [ ] Verify the single-container image and deployment startup after migrations change. Keep deferred search and media routes disabled.
+
+## Phase 2 — Biometric foundation
+
+- [ ] Design private photo consent, access, deletion and retention before capture; accept images only from authorized case workflows. Verify file type and bytes, remove unnecessary metadata, and use private storage.
+- [ ] Build an isolated embedding service with versioned model and vector format. Store embeddings separately from public report receipts; support deletion when the source record closes.
+- [ ] Test image quality, failure handling, model version changes and candidate-limited retrieval with synthetic/consented test images. An embedding is never an identity decision.
+
+## Phase 3 — Initial matching
+
+- [ ] Build real candidate retrieval from active missing and found reports. Keep advance registrations out until an authorized guardian activates a missing report. No seeded demo cases in production paths.
+- [ ] Add deterministic evidence scoring and a limited biometric comparison over shortlisted candidates. Persist evidence and uncertainty. Never turn absent attributes or zero scores into confidence.
+- [ ] Route potential matches to an authorized human decision; no automatic contact disclosure, location disclosure or reunification claim. Test false positives, false negatives and stale cases.
+
+## Phase 4 — Improve matching and case handling
+
+- [ ] Measure and tune location/time windows, missing data tolerance, score calibration and candidate recall against a reviewed evaluation set.
+- [ ] Build authenticated report review, case status, audit trail, closure and verified guardian handover. Add controlled notifications and masked communication only after verified decisions and delivery evidence.
+
+## Phase 5 — Additional capabilities
+
+- [ ] Evaluate Urdu and Roman Urdu with safety and extraction tests.
+- [ ] Add optional media and conversation recording/transcription only with consent, private storage, review, redaction and deletion controls.
+- [ ] Add shelter workflows and useful streaming only when operations and latency evidence justify them.
+
+## Phase 6 — Public launch
+
+- [ ] Establish staffed ownership, monitored contact channel, privacy/retention policy, access controls, backups, recovery and provider data-use review.
+- [ ] Run security, concurrency, accessibility, mobile dialer and deployment rehearsals. Remove misleading copy and prove every public claim against the running service.
+
+## Implementation rule
+
+Complete and verify each checkbox before marking it done. Keep cards disabled until their complete path stores a real record and returns a truthful receipt. Commit verified units locally and sync the frontend/gateway submodule pointers in the deployment repository. Do not enable legacy deferred routes wholesale.
