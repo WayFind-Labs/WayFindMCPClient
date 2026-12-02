@@ -33,7 +33,9 @@ retry, private readback and test-row cleanup. A browser check with both local
 flags on reached a `WF-MISSING` receipt and a `WF-REGISTER` receipt; the latter
 restored after reload. The two browser test rows were removed from Neon. One
 missing-child browser run needed follow-up questions even when several facts
-were supplied together, so extraction efficiency remains a refinement item.
+were supplied together. A focused second extraction pass now rechecks required
+fields missed in dense messages; live Groq checks cover colloquial Karachi
+wording, terse corrections and multi-fact registration.
 The two report-only cards and agent flag are enabled in the single-container
 and four-service Render definitions. The Docker image has not been built on
 this Windows host because Docker is unavailable here.
@@ -50,7 +52,7 @@ this Windows host because Docker is unavailable here.
 - [x] Add a distinct English agent role prompt and session state for missing-child *reporting*. Lead with concise Karachi emergency guidance and state that Wayfind does not contact police or search automatically.
 - [x] Gather who is reporting, a callback number, child's name or description, last seen location and approximate time, and any useful optional observations one question at a time. Handle corrections, unknown answers, safety interruptions and expired drafts.
 - [x] Show a private review summary and require explicit confirmation before storing. Show a copyable `WF-MISSING-…` receipt only after database commit; retries must not duplicate reports.
-- [ ] Improve multi-fact extraction so a complete message does not trigger needless repeat questions. Rehearse natural Karachi phrasing and terse corrections with Groq.
+- [x] Improve multi-fact extraction so a complete message does not trigger needless repeat questions. Rehearse natural Karachi phrasing and terse corrections with Groq.
 - [x] Enable the home card only when an end-to-end synthetic browser test passes. Label it “Report a missing child”; do not claim search or matches yet.
 
 ### 3. Advance child registration journey

@@ -20,6 +20,8 @@ deployment configs. The agent's missing-child and registration roles are in
 monitoring, identity or match claim. A confirmed draft is the only write path.
 Groq classifies report-only safety interruptions into narrow topics; the
 agent responds with reviewed short actions and keeps the draft question open.
+Dense replies get one focused recheck for missed required fields. Review and
+explicit confirmation remain required before any private write.
 
 ## Single-container demo boundary
 

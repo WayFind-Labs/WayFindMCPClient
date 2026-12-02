@@ -11,7 +11,8 @@ journeys as ready. The gateway now has private report-only contracts, tables,
 and internal routes; the public report-only cards are enabled in Docker and
 Render builds after agent, frontend, and full-stack verification.
 Typed agent/MCP clients now call both internal routes and reject missing
-receipts; see the current plan for extraction refinement and later phases.
+receipts; see the current plan for later phases. Dense replies get one focused
+Groq recheck for required facts missed by the first extraction.
 Distinct report-only prompts and draft state exist behind
 `ENABLE_REPORT_ONLY_INTAKES`, default off locally and on in deployment configs.
 Report-only safety interruptions are routed through the new structured

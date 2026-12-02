@@ -15,8 +15,8 @@ configs); its draft and receipt snapshot behavior is covered by tests.
 The Groq report-only extractor handles explicit facts, corrections, unknown
 answers and narrow safety-topic classification; short grounded safety replies
 keep the current draft open. The extractor asks Groq for all explicit facts in
-one reply. A natural report can still need follow-up questions if facts are
-ambiguous or the model misses one.
+one reply, then rechecks missing required fields once for dense messages. A
+natural report can still need follow-up questions when facts are ambiguous.
 
 ## Single-container prototype (one Render Free web service)
 

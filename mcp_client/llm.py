@@ -273,7 +273,7 @@ class WayfindLLM:
             raise ValueError("Unknown report-only journey")
         if self._llm is None:
             raise RuntimeError("Report-only extraction model unavailable")
-        from agent.nodes.report_only_intake import ROLE_PROMPTS
+        from agent.nodes.report_only_intake import REQUIRED, ROLE_PROMPTS
 
         allowed = (
             {"child_name", "child_description", "last_seen_location", "last_seen_time_description",
@@ -302,6 +302,30 @@ class WayfindLLM:
             key: value for key, value in result.model_dump(exclude_none=True).items()
             if key in allowed and value != ""
         }
+        # A dense first reply can contain every required fact while the model
+        # omits one JSON property. Re-read only absent required fields once;
+        # never turn a guessed value into a stored contact detail.
+        missing = [
+            field for field in REQUIRED[kind]
+            if field in allowed and not current.get(field) and not updates.get(field)
+        ]
+        if len(prompt.split()) >= 18 and len(updates) >= 2 and missing and result.safety_topic == "none":
+            second_prompt = (
+                ROLE_PROMPTS[kind] + "\n\nRead the same user message again. "
+                f"Extract only these missed fields: {', '.join(missing)}. "
+                "Use the user's exact facts, even if several facts appear in one sentence. "
+                "A reporting adult's name and phone are separate from the child's. "
+                "Return null when a field is absent or ambiguous. Do not infer or invent values. "
+                f"Already extracted (context only): {updates}."
+            )
+            second: _ReportOnlyLLM = await self._structured_output(_ReportOnlyLLM).ainvoke([
+                {"role": "system", "content": second_prompt},
+                {"role": "user", "content": prompt},
+            ])
+            for field in missing:
+                value = getattr(second, field)
+                if value is not None and value != "":
+                    updates[field] = value
         updates["_unknown_fields"] = [field for field in result.unknown_fields if field in allowed]
         updates["_safety_topic"] = result.safety_topic
         return updates

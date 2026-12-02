@@ -14,8 +14,8 @@ description: >
 `PostgresClient` sends the two intakes to `/api/internal/intake/missing` and
 `/api/internal/intake/registration` with the shared internal key. FastMCP tools
 and `WayfindMCPClient` expose typed receipts to the agent and fail closed on
-missing or invalid responses. These are backend connections, not enabled
-public journeys. Keep legacy search/guardian stubs gated.
+missing or invalid responses. The report-only public journeys are enabled in
+Docker and Render builds. Keep legacy search/guardian stubs gated.
 The new `report_only_intake` graph branch owns private draft, question,
 confirmation and receipt state in Redis. `ENABLE_REPORT_ONLY_INTAKES` is off
 by default locally and on in Docker and Render deployment configs.
@@ -23,7 +23,8 @@ The branch bypasses the legacy missing-child search and guardian registration
 stubs. An authenticated session snapshot restores its latest question,
 review or receipt without returning raw state.
 The structured Groq extractor supplies explicit facts, unknown field names
-and a safety topic for a turn. The node merges corrections, keeps a skipped
+and a safety topic for a turn. Dense replies get one focused second pass for
+missing required fields. The node merges corrections, keeps a skipped
 field list, and responds to safety topics without invoking candidate search.
 
 ## Single-container prototype package

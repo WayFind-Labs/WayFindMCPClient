@@ -129,6 +129,34 @@ async def test_report_only_llm_uses_current_question_without_inventing_other_fie
 
 
 @pytest.mark.asyncio
+async def test_dense_reply_rechecks_only_missing_required_facts():
+    calls = []
+
+    async def invoke(messages):
+        calls.append(messages)
+        if len(calls) == 1:
+            return _ReportOnlyLLM(
+                child_name="Synthetic Child", last_seen_location="Synthetic Park",
+                relationship_to_child="father", reporter_name="Synthetic Father",
+            )
+        return _ReportOnlyLLM(reporter_phone="+92 300 1234567")
+
+    llm = WayfindLLM(provider="groq", api_key="")
+    llm._llm = SimpleNamespace(with_structured_output=lambda *_args, **_kwargs: SimpleNamespace(ainvoke=invoke))
+    result = await llm.extract_report_only(
+        "missing", {},
+        "My child Synthetic Child went missing from Synthetic Park in Karachi. "
+        "I am the father, Synthetic Father. My phone is +92 300 1234567. "
+        "I last saw the child about an hour ago.",
+        "last_seen_location",
+    )
+    assert len(calls) == 2
+    assert "reporter_phone" in calls[1][0]["content"]
+    assert result["reporter_phone"] == "+92 300 1234567"
+    assert result["child_name"] == "Synthetic Child"
+
+
+@pytest.mark.asyncio
 async def test_unknown_child_name_requests_description_and_correction_updates_draft():
     llm = MagicMock(extract_report_only=AsyncMock(side_effect=[
         {"_unknown_fields": ["child_name"]},
