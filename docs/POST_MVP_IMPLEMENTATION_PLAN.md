@@ -14,14 +14,16 @@ Updated 2 December 2026. This plan supersedes the old phase labels where they im
 Progress, 2 December: versioned backend contracts, separate idempotent Neon
 tables, and authenticated internal submission/readback routes are implemented.
 Backend tests cover the contract, route authorization, private receipts and
-duplicate submission. The live Neon migration/readback and both conversational
-journeys remain open. The cards stay disabled until the full path is verified.
+duplicate submission. The migration ran against configured Neon, and an opt-in
+synthetic test passed for both types, cross-repository readback, retry and
+cleanup. Both conversational journeys remain open. The cards stay disabled
+until the full path is verified.
 
 ### 1. Shared durable intake contract
 
-- [ ] Define versioned `MissingChildReportV1` and `AdvanceChildRegistrationV1` contracts. Include reporter/guardian name and phone, child description, location and time where relevant, consent/confirmation, idempotency key, receipt and timestamp. Mark optional/unknown fields explicitly.
-- [ ] Add independent Neon tables and migrations with unique submission IDs and private payloads. A report must survive restart and a retry must return the same receipt. Fail closed if storage is unavailable.
-- [ ] Provide authenticated internal submit/readback endpoints for the agent. Never expose a public list of reports, guardian contacts, or registered children.
+- [x] Define versioned `MissingChildReportV1` and `AdvanceChildRegistrationV1` contracts. Include reporter/guardian name and phone, child description, location and time where relevant, confirmation, idempotency key, receipt and timestamp. Mark optional/unknown fields explicitly.
+- [x] Add independent Neon tables and migrations with unique submission IDs and private payloads. A report must survive restart and a retry must return the same receipt. Fail closed if storage is unavailable.
+- [x] Provide authenticated internal submit/readback endpoints for the agent. Never expose a public list of reports, guardian contacts, or registered children.
 
 ### 2. Missing-child reporting journey
 
