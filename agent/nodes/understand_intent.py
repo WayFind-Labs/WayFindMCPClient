@@ -40,6 +40,9 @@ async def understand_intent(state: WayfindState) -> dict:
     """Detect intent from the current turn's user prompt."""
     if state.get("submission_confirmed") and state.get("found_child_report"):
         return {"intent": Intent.FOUND_CHILD}
+    if state.get("report_only_kind") and state.get("report_only_draft_id"):
+        active_intent = Intent.REGISTER_CHILD if state["report_only_kind"] == "registration" else Intent.MISSING_CHILD
+        return {"intent": active_intent}
     llm = get_llm()
     existing_intent = state.get("intent")
     # Structured form answers belong to the active draft. A fresh text turn

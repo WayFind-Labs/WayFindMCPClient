@@ -24,6 +24,44 @@ WRONG_KEY = "invalid-key-xyz"
 
 
 @pytest.mark.asyncio
+async def test_report_only_snapshot_and_stale_confirmation():
+    app = create_app()
+    store = MemorySessionStore()
+    app.state.session_store = store
+    app.state.graph_runner = AsyncMock()
+    state = _initial_state("missing-resume")
+    state.update(
+        intent="missing_child", report_only_kind="missing",
+        report_only_draft_id="current-draft", report_only_last_question="last_seen_location",
+        report_only_draft={},
+    )
+    await store.set("missing-resume", state)
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as client:
+        snapshot = await client.get(
+            "/internal/sessions/missing-resume/snapshot", headers={"X-Internal-Key": INTERNAL_KEY}
+        )
+        assert snapshot.status_code == 200
+        assert snapshot.json()[0]["draft_id"] == "current-draft"
+        assert "Where was the child last seen?" in snapshot.json()[0]["content"]
+        stale = await client.post(
+            "/internal/sessions/missing-resume/events", headers={"X-Internal-Key": INTERNAL_KEY},
+            json={"event": {"type": "user_form_response", "form_data": {
+                "confirm_report_only": True, "draft_id": "older-draft",
+            }}},
+        )
+        assert stale.json()[0]["type"] == "error"
+        app.state.graph_runner.assert_not_awaited()
+        state["report_only_reference"] = "WF-MISSING-12345678"
+        state["report_only_submitted_at"] = "2026-12-02T00:00:00Z"
+        await store.set("missing-resume", state)
+        receipt = await client.get(
+            "/internal/sessions/missing-resume/snapshot", headers={"X-Internal-Key": INTERNAL_KEY}
+        )
+        assert receipt.json()[0]["record_id"] == "WF-MISSING-12345678"
+        assert "reporter_phone" not in receipt.text
+
+
+@pytest.mark.asyncio
 async def test_internal_api_health_endpoint():
     """GET /health returns 200 with service status, exempt from authentication."""
     app = create_app()

@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     support_service_url: str = ""
     review_service_url: str = ""
     enable_deferred_features: bool = False
+    enable_report_only_intakes: bool = False
 
     # ── Media Safety Scan ─────────────────────────────────────────────────────
     media_safety_scan_url: str = ""

@@ -18,6 +18,12 @@ duplicate submission. The migration ran against configured Neon, and an opt-in
 synthetic test passed for both types, cross-repository readback, retry and
 cleanup. Both conversational journeys remain open. The cards stay disabled
 until the full path is verified.
+Progress, 2 December: the agent now has distinct English report-only role
+prompts, Redis-backed draft fields, first-turn Karachi guidance, one-field
+questions, confirmation and receipt events, and restart snapshots. The path
+is behind `ENABLE_REPORT_ONLY_INTAKES=false` until the frontend and broader
+conversation checks pass. The older search and guardian graph branches remain
+disabled for public sessions.
 
 ### 1. Shared durable intake contract
 
@@ -28,14 +34,14 @@ until the full path is verified.
 
 ### 2. Missing-child reporting journey
 
-- [ ] Add a distinct English agent role prompt and session state for missing-child *reporting*. Lead with concise Karachi emergency guidance and state that Wayfind does not contact police or search automatically.
+- [x] Add a distinct English agent role prompt and session state for missing-child *reporting*. Lead with concise Karachi emergency guidance and state that Wayfind does not contact police or search automatically.
 - [ ] Gather who is reporting, a callback number, child's name or description, last seen location and approximate time, and any useful optional observations one question at a time. Handle corrections, unknown answers, safety interruptions and expired drafts.
 - [ ] Show a private review summary and require explicit confirmation before storing. Show a copyable `WF-MISSING-…` receipt only after database commit; retries must not duplicate reports.
 - [ ] Enable the home card only when an end-to-end synthetic browser test passes. Label it “Report a missing child”; do not claim search or matches yet.
 
 ### 3. Advance child registration journey
 
-- [ ] Add a distinct English agent role prompt and session state. Explain that registration stores supplied information for later use but does not verify guardianship or monitor the child.
+- [x] Add a distinct English agent role prompt and session state. Explain that registration stores supplied information for later use but does not verify guardianship or monitor the child.
 - [ ] Gather guardian name and phone, child's name, age or date of birth, and optional distinguishing details. Do not require national ID or photo in this first slice.
 - [ ] Show review and explicit confirmation before storing. Show a copyable `WF-REGISTER-…` receipt only after commit. Keep registrations excluded from missing/found candidate searches.
 - [ ] Enable the home card only after synthetic browser submission, retry, refresh and readback pass.

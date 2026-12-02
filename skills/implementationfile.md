@@ -12,6 +12,8 @@ and internal routes; the public cards remain disabled until the agent and
 frontend flows are complete and verified.
 Typed agent/MCP clients now call both internal routes and reject missing
 receipts; see the current plan for remaining conversation work.
+Distinct report-only prompts and draft state now exist behind the default-off
+`ENABLE_REPORT_ONLY_INTAKES` flag. Do not treat the cards as enabled yet.
 
 ## One-service Render demo option
 

@@ -129,6 +129,16 @@ class WayfindState(TypedDict):
     found_optional_questions_asked: list[str]
     """Optional found-child fields already offered once in this draft."""
 
+    report_only_kind: str | None
+    report_only_draft: dict[str, Any] | None
+    report_only_draft_id: str | None
+    report_only_skipped: list[str]
+    report_only_last_question: str | None
+    report_only_safety_delivered: bool
+    report_only_reference: str | None
+    report_only_submitted_at: str | None
+    """Private missing/advance report draft and durable receipt state."""
+
     # ── Completeness / follow-up ──────────────────────────────────────────────
     missing_information: list[str]
     """Field names that are still required before the agent can proceed.
@@ -264,6 +274,14 @@ def initial_state(session_id: str) -> WayfindState:
         found_draft_id         = None,
         found_field_statuses   = {},
         found_optional_questions_asked = [],
+        report_only_kind = None,
+        report_only_draft = None,
+        report_only_draft_id = None,
+        report_only_skipped = [],
+        report_only_last_question = None,
+        report_only_safety_delivered = False,
+        report_only_reference = None,
+        report_only_submitted_at = None,
         missing_information    = [],
         followup_question      = None,
         user_location          = None,

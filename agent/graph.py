@@ -32,6 +32,7 @@ from agent.nodes import (
     image_match,
     no_match,
     register_child_node,
+    report_only_intake,
     route_by_confidence,
     route_intent,
     safety_guidance,
@@ -54,6 +55,10 @@ logger = logging.getLogger(__name__)
 
 def intake_gate(state: WayfindState) -> str:
     """Stop public MVP turns before deferred extraction or search pipelines."""
+    if getattr(get_settings(), "enable_report_only_intakes", False) and state.get("intent") in {
+        Intent.MISSING_CHILD, Intent.REGISTER_CHILD,
+    }:
+        return "report_only"
     if not get_settings().enable_deferred_features and state.get("intent") in {
         Intent.MISSING_CHILD, Intent.REGISTER_CHILD, Intent.SHELTER_SEARCH,
     }:
@@ -99,6 +104,7 @@ def build_graph() -> CompiledStateGraph:
     # ── 1. Register all 20 nodes ──────────────────────────────────────────────
     g.add_node("understand_intent", understand_intent)
     g.add_node("deferred_feature", deferred_feature)
+    g.add_node("report_only_intake", report_only_intake)
     g.add_node("extract_structured_data", extract_structured_data)
     g.add_node("check_completeness", check_completeness)
     g.add_node("ask_followup", ask_followup)
@@ -124,9 +130,11 @@ def build_graph() -> CompiledStateGraph:
     g.add_edge(START, "understand_intent")
     g.add_conditional_edges("understand_intent", intake_gate, {
         "deferred": "deferred_feature",
+        "report_only": "report_only_intake",
         "continue": "extract_structured_data",
     })
     g.add_edge("deferred_feature", END)
+    g.add_edge("report_only_intake", END)
     g.add_edge("extract_structured_data", "check_completeness")
 
     # ── 3. Completeness Branch ────────────────────────────────────────────────

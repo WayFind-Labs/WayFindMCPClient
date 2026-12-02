@@ -10,6 +10,9 @@ receipt and browser tests pass. Existing seeded search and guardian stubs are
 not live report paths.
 Typed MCP and HTTP clients can now submit either report to the private gateway;
 they reject gateway failures and never produce a synthetic receipt.
+The separate report-only LangGraph path is currently gated by
+`ENABLE_REPORT_ONLY_INTAKES=false`; its draft and receipt snapshot behavior is
+covered by tests. The public cards remain disabled until frontend verification.
 
 ## Single-container prototype (one Render Free web service)
 

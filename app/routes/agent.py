@@ -49,6 +49,7 @@ from app.session import SessionStore
 from schemas.child import FoundChildReport
 from agent.nodes.check_completeness import _build_followup_question, _FOUND_OPTIONAL_FIELDS
 from agent.nodes.submit_found_child import found_report_review_text
+from agent.nodes.report_only_intake import QUESTIONS, _review
 from agent.state import Intent
 
 logger = logging.getLogger(__name__)
@@ -81,6 +82,25 @@ async def get_session_snapshot(session_id: str, request: Request) -> list[AgentE
     state = await get_session_store(request).get(session_id)
     if not state:
         return []
+    kind = state.get("report_only_kind")
+    if kind in {"missing", "registration"} and state.get("report_only_draft_id"):
+        schema_version = "MissingChildReportV1" if kind == "missing" else "AdvanceChildRegistrationV1"
+        if state.get("report_only_reference"):
+            return [AgentEvent(
+                type="submission_complete", record_id=state["report_only_reference"],
+                submitted_at=state.get("report_only_submitted_at"), schema_version=schema_version,
+            )]
+        field = state.get("report_only_last_question")
+        if field in QUESTIONS[kind]:
+            return [AgentEvent(
+                type="assistant_message", content=f"Your draft is still open.\n\n{QUESTIONS[kind][field]}",
+                draft_id=state["report_only_draft_id"],
+                optional_field=field if field in {"age", "clothing", "identifying_features", "last_seen_time_description", "child_age"} else None,
+            )]
+        return [AgentEvent(
+            type="request_confirmation", content=_review(kind, state.get("report_only_draft") or {}),
+            draft_id=state["report_only_draft_id"], schema_version=schema_version,
+        )]
     report_data = state.get("found_child_report")
     if report_data:
         report = FoundChildReport.model_validate(report_data)
@@ -158,6 +178,32 @@ async def handle_event(
     # ── 2. Merge incoming event into state ─────────────────────────────────────
     event = body.event
     form = (event.form_data or {}) if event.type == "user_form_response" else {}
+    if form.get("cancel_report_only") is True or form.get("new_report_only") is True:
+        if not state.get("report_only_draft_id"):
+            return JSONResponse(content=[{"type": "error", "message": "No report draft is open."}])
+        if form.get("cancel_report_only") is True:
+            if state.get("report_only_reference"):
+                return JSONResponse(content=[{"type": "error", "message": "This report is already recorded and cannot be canceled in chat."}])
+            if form.get("draft_id") != state["report_only_draft_id"]:
+                return JSONResponse(content=[{"type": "error", "message": "This draft changed. Please review the latest details."}])
+        kind = state["report_only_kind"]
+        state.update(
+            report_only_draft=None, report_only_draft_id=str(uuid.uuid4()) if form.get("new_report_only") else None,
+            report_only_skipped=[], report_only_last_question=None,
+            report_only_safety_delivered=True, report_only_reference=None,
+            report_only_submitted_at=None, last_form_data=None, agent_events=[],
+            conversation_history=[],
+        )
+        await store.set(session_id, _serialise_state(state))
+        if form.get("new_report_only"):
+            first_field = "last_seen_location" if kind == "missing" else "child_name"
+            state["report_only_last_question"] = first_field
+            await store.set(session_id, _serialise_state(state))
+            return JSONResponse(content=[{"type": "assistant_message", "content": QUESTIONS[kind][first_field], "draft_id": state["report_only_draft_id"]}])
+        return JSONResponse(content=[{"type": "assistant_message", "content": "The draft was cleared. No report was recorded."}])
+    if form.get("confirm_report_only") is True or form.get("_report_only_skip"):
+        if not state.get("report_only_draft_id") or form.get("draft_id") != state["report_only_draft_id"]:
+            return JSONResponse(content=[{"type": "error", "message": "This draft changed. Please review the latest details."}])
     if form.get("cancel_found_report") is True:
         if state.get("case_reference"):
             return JSONResponse(content=[{"type": "error", "message": "This report is already recorded and cannot be canceled in chat."}])
@@ -307,6 +353,14 @@ def _initial_state(session_id: str) -> dict[str, Any]:
         "found_draft_id":          None,
         "found_field_statuses":    {},
         "found_optional_questions_asked": [],
+        "report_only_kind": None,
+        "report_only_draft": None,
+        "report_only_draft_id": None,
+        "report_only_skipped": [],
+        "report_only_last_question": None,
+        "report_only_safety_delivered": False,
+        "report_only_reference": None,
+        "report_only_submitted_at": None,
         "missing_information":     [],
         "followup_question":       None,
         "user_location":           None,

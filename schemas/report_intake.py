@@ -19,6 +19,7 @@ class MissingChildReportV1(BaseModel):
     identifying_features: str | None = None
     last_seen_location: str
     last_seen_at: datetime | None = None
+    last_seen_time_description: str | None = None
     last_seen_time_unknown: bool = False
     confirmation: Literal[True] = True
 
