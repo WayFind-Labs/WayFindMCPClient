@@ -16,7 +16,9 @@ one clear face, and emits a versioned 128-value L2 vector. The separate
 or prototype deployment. No match decision is active.
 The pinned gateway now stores encrypted versioned vectors separately from
 reports and limits internal candidate reads to 20 asset IDs. Source image
-deletion removes its vector. A private worker must still connect both sides.
+deletion removes its vector.
+The pinned gateway now has a durable job queue and separate worker process for
+that connection. It has not run against real private object storage.
 
 ## Private image foundation (3 December 2026)
 

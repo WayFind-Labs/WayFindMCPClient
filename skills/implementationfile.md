@@ -7,7 +7,8 @@ service with private-key authorization. It is not deployed or connected to
 case search. Adult sample and blank-image tests validate technical operation,
 not child identity accuracy. Vector storage, deletion and candidate retrieval
 are now implemented privately in the gateway. A model-to-storage worker and
-child-specific evaluation remain open in the canonical plan.
+durable queue exist but are not deployed or tested with real S3. Child-specific
+evaluation remains open in the canonical plan.
 
 ## Private media foundation, disabled (3 December 2026)
 

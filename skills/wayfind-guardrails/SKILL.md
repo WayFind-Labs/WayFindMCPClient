@@ -15,6 +15,8 @@ Do not feed finger photos into the face model or treat a phone finger photo as
 a validated fingerprint scan. Child-specific evaluation is still required.
 Encrypted vectors live in the gateway's private table and are removed with
 their source images. The model-to-storage worker is not active.
+The worker code has a durable lease/retry path but remains undeployed pending
+real private storage and end-to-end validation.
 
 ## Private image boundary (3 December 2026)
 
