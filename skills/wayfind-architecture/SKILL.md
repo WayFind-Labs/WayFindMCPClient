@@ -15,6 +15,9 @@ S3-compatible bucket and private metadata in Neon. Its report-bound upload
 route requires a live session receipt and acknowledgement. The pinned frontend
 offers optional face/finger image inputs only when its separate flag is on.
 Both deployment flags stay off pending real storage and closure tests.
+Found-case closure now blocks new image writes and purges linked encrypted
+objects before child details are removed. Missing and registration closure
+cleanup remain open.
 
 ## Report-only connector — 2 December 2026
 

@@ -73,7 +73,8 @@ this Windows host because Docker is unavailable here.
 - [x] Add an opt-in report-bound image route, metadata migration, image decode and EXIF removal, AES-GCM encryption and S3-compatible ciphertext adapter. Unit tests passed; migration 003 applied to configured Neon. No live object-store upload has run.
 - [x] Prepare optional face/finger image UI after a saved report with explicit acknowledgement, behind a separate default-off build flag. Type checking and a flag-on production build passed.
 - [ ] Configure a private S3-compatible bucket and secret encryption key, test an actual encrypted upload, private readback/decryption and deletion, and verify no public object access. Keep both image flags off until this passes.
-- [ ] Delete images automatically on case closure or registration withdrawal; define backup expiry and key rotation. Add a reviewed public privacy/consent explanation and end-to-end browser checks.
+- [x] Add admin-only private image readback/deletion and purge found-child images before found-case closure. A failed object deletion keeps closure retryable; 50 gateway tests pass.
+- [ ] Delete images on missing-case closure or registration withdrawal; define backup expiry and key rotation. Add a reviewed public privacy/consent explanation and end-to-end browser checks.
 - [ ] Design private photo consent, access, deletion and retention before capture; accept images only from authorized case workflows. Verify file type and bytes, remove unnecessary metadata, and use private storage.
 - [ ] Build an isolated embedding service with versioned model and vector format. Store embeddings separately from public report receipts; support deletion when the source record closes.
 - [ ] Test image quality, failure handling, model version changes and candidate-limited retrieval with synthetic/consented test images. An embedding is never an identity decision.
