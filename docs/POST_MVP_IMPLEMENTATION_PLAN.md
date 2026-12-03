@@ -96,6 +96,8 @@ this Windows host because Docker is unavailable here.
 ## Phase 4 — Improve matching and case handling
 
 - [ ] Measure and tune location/time windows, missing data tolerance, score calibration and candidate recall against a reviewed evaluation set.
+  - [x] Add an offline labeled-pair evaluation harness for recall at k and mean reciprocal rank; synthetic tests catch a missed top-ranked pair.
+  - [ ] Obtain consented, reviewed child-case labels, measure real candidate recall and false matches, then tune and calibrate before any user-facing match claim.
 - [ ] Build authenticated report review, case status, audit trail, closure and verified guardian handover. Add controlled notifications and masked communication only after verified decisions and delivery evidence.
   - [x] Sole-admin API can list and read private missing-child and advance-registration reports; match triage decisions have a private audit trail. No public admin panel or handover claim.
   - [x] Add a private non-identifying status event history for found, missing and advance-registration records, with admin-only readback and synthetic Neon verification.
