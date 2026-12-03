@@ -7,6 +7,13 @@ description: >
 
 # Wayfind — Safety, Privacy & Operational Guardrails
 
+## Face embedding experiment
+
+The isolated embedding endpoint is not public or deployed. It emits an
+advisory vector for one clear face only, never an identity or match claim.
+Do not feed finger photos into the face model or treat a phone finger photo as
+a validated fingerprint scan. Child-specific evaluation is still required.
+
 ## Private image boundary (3 December 2026)
 
 Photo uploads remain disabled in deployment. The pinned gateway encrypts

@@ -8,6 +8,13 @@ description: >
 
 # Wayfind — Master Architecture Reference
 
+## Isolated face embedding experiment
+
+`biometrics/face_embedding.py` checks pinned YuNet/SFace model digests, requires
+one clear face, and emits a versioned 128-value L2 vector. The separate
+`biometrics/api.py` requires an internal key. It is not in the public chat graph
+or prototype deployment. No vector storage or match decision is active.
+
 ## Private image foundation (3 December 2026)
 
 The pinned gateway stores only normalized encrypted image bytes in a private

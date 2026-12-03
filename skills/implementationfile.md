@@ -1,5 +1,13 @@
 # Wayfind — Master Implementation Plan
 
+## Isolated face embedding experiment
+
+`biometrics/` contains a versioned, checksum-pinned YuNet/SFace embedding
+service with private-key authorization. It is not deployed or connected to
+case search. Adult sample and blank-image tests validate technical operation,
+not child identity accuracy. Vector storage, deletion and candidate retrieval
+remain open in the canonical plan.
+
 ## Private media foundation, disabled (3 December 2026)
 
 The pinned gateway has migration 003, a report-bound raw image upload route,

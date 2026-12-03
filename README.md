@@ -1,5 +1,14 @@
 # WayFindMCPClient
 
+## Isolated face embedding experiment
+
+[`biometrics/README.md`](biometrics/README.md) describes a private, versioned
+YuNet/SFace embedding service. It is not wired to public chat, case search,
+or Render. Local model tests use an adult sample only; child accuracy and
+candidate matching remain open.
+Ordinary phone finger photos remain optional private case evidence; no
+fingerprint matching is validated.
+
 ## Current feature work
 
 The private image foundation is now pinned in the gateway and frontend
