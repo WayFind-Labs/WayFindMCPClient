@@ -6,7 +6,7 @@ The private image foundation is now pinned in the gateway and frontend
 submodules. A report-bound upload route normalizes and encrypts images before
 S3-compatible storage; the receipt UI is prepared behind a separate default-off
 flag. Neither deployment enables image uploads. A real private bucket and
-encryption key, backup/key-rotation policy, and live object-store tests are still required. All three
+encryption key, provider backup expiry, old-key retirement, and live object-store tests are still required. All three
 case types now purge linked images before removing child details. See the
 [private media design](bundle/gateway/docs/PRIVATE_MEDIA_DESIGN.md).
 

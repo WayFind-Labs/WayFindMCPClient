@@ -17,6 +17,9 @@ offers optional face/finger image inputs only when its separate flag is on.
 Both deployment flags stay off pending real storage and closure tests.
 Found/missing closure and registration withdrawal block new image writes and
 purge linked encrypted objects before child details are removed.
+The gateway supports a configured old-key ring for admin readback after an
+active encryption key change. Old-key retirement still needs re-encryption or
+asset deletion.
 
 ## Report-only connector — 2 December 2026
 
