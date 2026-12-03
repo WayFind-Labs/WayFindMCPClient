@@ -13,9 +13,9 @@ Photo uploads remain disabled in deployment. The pinned gateway encrypts
 normalized images before S3-compatible storage only after a committed report
 and explicit acknowledgement. A finger photo is not a verified fingerprint
 scan. No biometric match or identity claim is active. Do not enable uploads
-until a private bucket, key, live tests and closure deletion are ready.
-The pinned gateway now purges found-case images before closure. Missing and
-registration closure cleanup is still required before enabling uploads.
+until a private bucket, key, live tests, backup expiry and key rotation are ready.
+The pinned gateway purges linked images on found/missing closure and
+registration withdrawal.
 
 ## Report-only connector boundary — 2 December 2026
 

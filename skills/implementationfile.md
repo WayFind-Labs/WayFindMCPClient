@@ -6,8 +6,8 @@ The pinned gateway has migration 003, a report-bound raw image upload route,
 metadata stripping, AES-GCM encryption, and S3-compatible ciphertext storage.
 The pinned frontend has an optional acknowledged face/finger photo UI. Both
 flags remain off in deployment until a private bucket, encryption key, live
-storage test, and missing/registration closure deletion are ready. Found-case
-closure purges linked encrypted objects. No matching is active.
+storage test, backup expiry, and key rotation are ready. Found/missing closure
+and registration withdrawal purge linked encrypted objects. No matching is active.
 
 ## Current post-prototype execution plan (2 December 2026)
 
