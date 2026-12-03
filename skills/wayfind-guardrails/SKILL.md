@@ -7,6 +7,14 @@ description: >
 
 # Wayfind — Safety, Privacy & Operational Guardrails
 
+## Private image boundary (3 December 2026)
+
+Photo uploads remain disabled in deployment. The pinned gateway encrypts
+normalized images before S3-compatible storage only after a committed report
+and explicit acknowledgement. A finger photo is not a verified fingerprint
+scan. No biometric match or identity claim is active. Do not enable uploads
+until a private bucket, key, live tests and closure deletion are ready.
+
 ## Report-only connector boundary — 2 December 2026
 
 The two new MCP tools submit missing-child reports and advance registrations

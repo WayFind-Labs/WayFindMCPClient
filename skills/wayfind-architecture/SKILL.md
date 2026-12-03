@@ -8,6 +8,14 @@ description: >
 
 # Wayfind — Master Architecture Reference
 
+## Private image foundation (3 December 2026)
+
+The pinned gateway stores only normalized encrypted image bytes in a private
+S3-compatible bucket and private metadata in Neon. Its report-bound upload
+route requires a live session receipt and acknowledgement. The pinned frontend
+offers optional face/finger image inputs only when its separate flag is on.
+Both deployment flags stay off pending real storage and closure tests.
+
 ## Report-only connector — 2 December 2026
 
 `schemas/report_intake.py` mirrors the gateway's versioned wire fields.
