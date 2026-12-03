@@ -97,6 +97,8 @@ this Windows host because Docker is unavailable here.
 
 - [ ] Measure and tune location/time windows, missing data tolerance, score calibration and candidate recall against a reviewed evaluation set.
 - [ ] Build authenticated report review, case status, audit trail, closure and verified guardian handover. Add controlled notifications and masked communication only after verified decisions and delivery evidence.
+  - [x] Sole-admin API can list and read private missing-child and advance-registration reports; match triage decisions have a private audit trail. No public admin panel or handover claim.
+  - [ ] Add case status history, verified guardian handover evidence, and controlled notifications or masked communication after operational review.
 
 ## Phase 5 — Additional capabilities
 
