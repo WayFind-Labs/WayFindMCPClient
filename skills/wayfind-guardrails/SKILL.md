@@ -13,6 +13,8 @@ The isolated embedding endpoint is not public or deployed. It emits an
 advisory vector for one clear face only, never an identity or match claim.
 Do not feed finger photos into the face model or treat a phone finger photo as
 a validated fingerprint scan. Child-specific evaluation is still required.
+Encrypted vectors live in the gateway's private table and are removed with
+their source images. The model-to-storage worker is not active.
 
 ## Private image boundary (3 December 2026)
 

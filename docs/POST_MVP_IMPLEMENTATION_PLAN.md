@@ -71,6 +71,8 @@ this Windows host because Docker is unavailable here.
 ## Phase 2 — Biometric foundation
 
 - [x] Build an isolated, private-key face embedding endpoint using checksum-pinned OpenCV YuNet/SFace int8 models and versioned 128-value vectors. A real adult sample yielded a vector; a blank image was rejected. The normal agent suite passed (170 tests). This is technical validation, not child matching accuracy.
+- [x] Add encrypted, versioned face-vector storage separate from report receipts. Private write/readback routes require a dedicated worker key, candidate reads cap at 20 explicit asset IDs, and image deletion removes its vector. Synthetic Neon storage/readback/deletion passed; 55 gateway tests pass.
+- [ ] Connect a private worker that reads a confirmed face image, calls the isolated model, writes its encrypted vector, and handles retry/failure without duplicating or exposing data.
 - [ ] Evaluate ordinary phone finger-photo capture quality before any fingerprint matcher. Store finger photos only as private evidence for now; never claim a verified fingerprint scan.
 - [x] Add an opt-in report-bound image route, metadata migration, image decode and EXIF removal, AES-GCM encryption and S3-compatible ciphertext adapter. Unit tests passed; migration 003 applied to configured Neon. No live object-store upload has run.
 - [x] Prepare optional face/finger image UI after a saved report with explicit acknowledgement, behind a separate default-off build flag. Type checking and a flag-on production build passed.

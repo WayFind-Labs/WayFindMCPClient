@@ -13,7 +13,10 @@ description: >
 `biometrics/face_embedding.py` checks pinned YuNet/SFace model digests, requires
 one clear face, and emits a versioned 128-value L2 vector. The separate
 `biometrics/api.py` requires an internal key. It is not in the public chat graph
-or prototype deployment. No vector storage or match decision is active.
+or prototype deployment. No match decision is active.
+The pinned gateway now stores encrypted versioned vectors separately from
+reports and limits internal candidate reads to 20 asset IDs. Source image
+deletion removes its vector. A private worker must still connect both sides.
 
 ## Private image foundation (3 December 2026)
 

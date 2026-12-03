@@ -8,6 +8,8 @@ or Render. Local model tests use an adult sample only; child accuracy and
 candidate matching remain open.
 Ordinary phone finger photos remain optional private case evidence; no
 fingerprint matching is validated.
+The gateway now has private encrypted vector storage and candidate-limited
+readback. The model-to-storage worker is not connected or deployed.
 
 ## Current feature work
 
