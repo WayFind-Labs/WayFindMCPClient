@@ -91,7 +91,7 @@ this Windows host because Docker is unavailable here.
 - [x] Build real candidate retrieval from active missing and found reports. Keep advance registrations out until an authorized guardian activates a missing report. No seeded demo cases in production paths. Private PostgreSQL keyset pages are gated, synthetic Neon-verified and contact-free; public search remains disabled.
 - [x] Measure retrieval needs before adding another database. On 2026-12-04 Neon held 3 active found reports and 0 active missing reports; the active-page query is indexed for growth. A separate recent-case store is not needed at this scale. Reassess with latency and volume evidence; if introduced, keep it to about one month with PostgreSQL as source of truth.
 - [x] Add deterministic evidence scoring and a limited biometric comparison over shortlisted candidates. Persist evidence and uncertainty. Never turn absent attributes or zero scores into confidence. Private `triage-v1` evaluation stores separate support/conflict signals; face cosine is uncalibrated and available only for 1–20 selected active cases when embeddings are enabled.
-- [ ] Route potential matches to an authorized human decision; no automatic contact disclosure, location disclosure or reunification claim. Test false positives, false negatives and stale cases.
+- [x] Route potential matches to an authorized human decision; no automatic contact disclosure, location disclosure or reunification claim. The admin-only decision is audited as `potential` or `dismissed`, never identity verification. Synthetic tests cover coincidental overlap, missing data and stale closure; no public match result exists.
 
 ## Phase 4 — Improve matching and case handling
 
