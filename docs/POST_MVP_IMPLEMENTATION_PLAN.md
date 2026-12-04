@@ -67,6 +67,7 @@ this Windows host because Docker is unavailable here.
 - [x] Unit and contract tests cover schema validation, authorization, duplicate submissions, lost responses, failure and correction paths, and private fields on receipts.
 - [x] Verify both journeys with Groq, Layerbase and Neon using synthetic data, including snapshot/readback and cleanup. Update privacy, help, README, context skills and home copy to describe exactly what is live.
 - [ ] Verify the single-container image and deployment startup after migrations change. Keep deferred search and media routes disabled.
+  - [x] Correct the Docker build context to include pinned frontend/gateway submodules and exclude nested local secrets, model files, dependencies and build output. Full agent suite passed; Docker image build remains unverified on this host.
 
 ## Phase 2 — Biometric foundation
 
@@ -84,6 +85,7 @@ this Windows host because Docker is unavailable here.
 - [ ] Verify provider backup/version expiry and re-encrypt or delete assets before retiring an old key. Add a reviewed public privacy/consent explanation and end-to-end browser checks.
 - [ ] Design private photo consent, access, deletion and retention before capture; accept images only from authorized case workflows. Verify file type and bytes, remove unnecessary metadata, and use private storage.
 - [ ] Build an isolated embedding service with versioned model and vector format. Store embeddings separately from public report receipts; support deletion when the source record closes.
+  - [x] Prepare an opt-in private model image with commit-pinned, SHA-256-verified OpenCV files. Model fetch behavior and local pinned files were verified; Docker runtime build remains open.
 - [ ] Test image quality, failure handling, model version changes and candidate-limited retrieval with synthetic/consented test images. An embedding is never an identity decision.
 
 ## Phase 3 — Initial matching
