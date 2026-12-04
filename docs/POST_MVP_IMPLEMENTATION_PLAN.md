@@ -79,6 +79,8 @@ this Windows host because Docker is unavailable here.
 - [x] Add an opt-in report-bound image route, metadata migration, image decode and EXIF removal, AES-GCM encryption and S3-compatible ciphertext adapter. Unit tests passed; migration 003 applied to configured Neon. No live object-store upload has run.
 - [x] Prepare optional face/finger image UI after a saved report with explicit acknowledgement, behind a separate default-off build flag. Type checking and a flag-on production build passed.
 - [ ] Configure a private S3-compatible bucket and secret encryption key, test an actual encrypted upload, private readback/decryption and deletion, and verify no public object access. Keep both image flags off until this passes.
+  - [x] Select Cloudflare R2 bucket `wayfind`; configure its account endpoint and a generated encryption key in ignored local backend `.env`. The R2 adapter now uses region `auto` and path-style addressing, with 74 gateway tests passing.
+  - [ ] Obtain bucket-scoped R2 Object Read & Write credentials, disable the `r2.dev` Public Development URL and any custom public domain, then verify private ciphertext upload/readback/deletion and Render secret configuration.
 - [x] Add admin-only private image readback/deletion and purge found-child images before found-case closure. A failed object deletion keeps closure retryable; 50 gateway tests pass.
 - [x] Delete linked images on missing-case closure or registration withdrawal before child details are removed. A synthetic Neon test verified closure tombstones and cleanup; 53 gateway tests pass.
 - [x] Support active encryption key rotation with an old-key readback ring; tests verify old assets remain readable only while their old key is configured.
