@@ -15,8 +15,9 @@ Do not feed finger photos into the face model or treat a phone finger photo as
 a validated fingerprint scan. Child-specific evaluation is still required.
 Encrypted vectors live in the gateway's private table and are removed with
 their source images. The model-to-storage worker is not active.
-The worker code has a durable lease/retry path but remains undeployed pending
-real private storage and end-to-end validation.
+The worker code has a durable lease/retry path and passed a synthetic
+adult-sample R2/Neon rehearsal. It remains undeployed pending browser and
+deployment validation and child-specific evaluation.
 
 ## Private image boundary (3 December 2026)
 
@@ -24,7 +25,9 @@ Photo uploads remain disabled in deployment. The pinned gateway encrypts
 normalized images before S3-compatible storage only after a committed report
 and explicit acknowledgement. A finger photo is not a verified fingerprint
 scan. No biometric match or identity claim is active. Do not enable uploads
-until a private bucket, key, live tests, backup expiry and old-key retirement are ready.
+until Render secrets, provider backup expiry, old-key retirement and a visible
+browser check are ready. A private R2 bucket and local key passed synthetic
+ciphertext upload, readback and deletion tests.
 The pinned gateway purges linked images on found/missing closure and
 registration withdrawal.
 

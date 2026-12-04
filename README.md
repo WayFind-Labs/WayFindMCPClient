@@ -11,8 +11,9 @@ SHA-256 values. Docker build verification is still pending on a Docker host.
 Ordinary phone finger photos remain optional private case evidence; no
 fingerprint matching is validated.
 The gateway now has private encrypted vector storage, candidate-limited
-readback and a durable embedding worker queue. The worker is not deployed or
-tested against real S3 storage yet. Private PostgreSQL candidate retrieval,
+readback and a durable embedding worker queue. A synthetic adult-sample job
+passed through encrypted R2 storage, Neon, the isolated model service, and
+encrypted vector persistence. The worker is not deployed. Private PostgreSQL candidate retrieval,
 contact-free evidence scoring, and audited admin triage are now in the pinned
 gateway. All matching routes remain disabled by default in deployment.
 
@@ -21,8 +22,10 @@ gateway. All matching routes remain disabled by default in deployment.
 The private image foundation is now pinned in the gateway and frontend
 submodules. A report-bound upload route normalizes and encrypts images before
 S3-compatible storage; the receipt UI is prepared behind a separate default-off
-flag. Neither deployment enables image uploads. A real private bucket and
-encryption key, provider backup expiry, old-key retirement, and live object-store tests are still required. All three
+flag. Neither deployment enables image uploads. A private R2 bucket and
+encryption key are configured locally; synthetic ciphertext upload, readback,
+and deletion passed. Render secrets, provider backup expiry, old-key retirement,
+and a visible browser journey are still required. All three
 case types now purge linked images before removing child details. See the
 [private media design](bundle/gateway/docs/PRIVATE_MEDIA_DESIGN.md).
 

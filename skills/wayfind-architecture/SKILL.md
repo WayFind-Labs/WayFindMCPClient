@@ -18,7 +18,8 @@ The pinned gateway now stores encrypted versioned vectors separately from
 reports and limits internal candidate reads to 20 asset IDs. Source image
 deletion removes its vector.
 The pinned gateway now has a durable job queue and separate worker process for
-that connection. It has not run against real private object storage.
+that connection. A synthetic adult-sample job passed through private encrypted
+R2 storage and Neon; the worker is not deployed.
 
 ## Private image foundation (3 December 2026)
 
@@ -265,6 +266,6 @@ visible spacing.
 The optional biometric model container is isolated in `Dockerfile.biometric`.
 It fetches commit-pinned OpenCV model bytes and verifies SHA-256 at build time;
 the public prototype image does not run it. The gateway's face worker remains
-separate and requires a real private S3 configuration before deployment.
+separate; deployment still needs Render secrets and operational validation.
 The root Docker context must include the pinned frontend/gateway submodules;
 nested dependencies, local models and `.env` files are excluded.

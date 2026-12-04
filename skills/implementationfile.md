@@ -7,7 +7,8 @@ service with private-key authorization. It is not deployed or connected to
 case search. Adult sample and blank-image tests validate technical operation,
 not child identity accuracy. Vector storage, deletion and candidate retrieval
 are now implemented privately in the gateway. A model-to-storage worker and
-durable queue exist but are not deployed or tested with real S3. Child-specific
+durable queue exist and passed a synthetic adult-sample R2/Neon rehearsal; they
+are not deployed. Child-specific
 evaluation remains open in the canonical plan.
 
 ## Private media foundation, disabled (3 December 2026)
@@ -15,8 +16,10 @@ evaluation remains open in the canonical plan.
 The pinned gateway has migration 003, a report-bound raw image upload route,
 metadata stripping, AES-GCM encryption, and S3-compatible ciphertext storage.
 The pinned frontend has an optional acknowledged face/finger photo UI. Both
-flags remain off in deployment until a private bucket, encryption key, live
-storage test, backup expiry, and old-key retirement are ready. A key ring
+flags remain off in deployment. Private R2 storage, a local encryption key,
+and synthetic ciphertext upload/readback/deletion passed. Render secrets,
+provider backup expiry, old-key retirement and a visible browser check remain.
+A key ring
 supports active-key rotation with old-key readback. Found/missing closure
 and registration withdrawal purge linked encrypted objects. No matching is active.
 
