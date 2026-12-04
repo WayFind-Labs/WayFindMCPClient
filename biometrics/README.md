@@ -5,6 +5,15 @@ L2-normalized face vector. It does not search cases, name a child, decide a
 match, or contact anyone. It is not included in the prototype Docker/Render
 deployment. The `BIOMETRIC_API_KEY` header is required on its only endpoint.
 
+`Dockerfile.biometric` is an opt-in private image for this service. It installs
+the locked `biometrics` extra and fetches version-pinned model files during the
+build, verifying their SHA-256 checksums before use. The model service remains
+separate from the prototype image. A gateway image can run the queue worker
+with `python -m services.face_embedding_worker` only after private S3 storage,
+keys, and the model service are configured. Neither process is enabled by
+default. Docker is unavailable on the current development host, so the image
+build and runtime deployment still require verification.
+
 Models are loaded from `BIOMETRIC_MODEL_DIR` and checked against fixed SHA-256
 digests before use. Model files and test photos are excluded from Git.
 

@@ -262,3 +262,9 @@ missing-location question; `found_safety_delivered` persists across turns so
 the initial safety message is not repeated.
 The initial safety event is four short paragraphs that the chat renders with
 visible spacing.
+The optional biometric model container is isolated in `Dockerfile.biometric`.
+It fetches commit-pinned OpenCV model bytes and verifies SHA-256 at build time;
+the public prototype image does not run it. The gateway's face worker remains
+separate and requires a real private S3 configuration before deployment.
+The root Docker context must include the pinned frontend/gateway submodules;
+nested dependencies, local models and `.env` files are excluded.

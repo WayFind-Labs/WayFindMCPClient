@@ -5,12 +5,16 @@
 [`biometrics/README.md`](biometrics/README.md) describes a private, versioned
 YuNet/SFace embedding service. It is not wired to public chat, case search,
 or Render. Local model tests use an adult sample only; child accuracy and
-candidate matching remain open.
+user-facing matching remain open. An optional isolated image is prepared in
+[`Dockerfile.biometric`](Dockerfile.biometric); its model download checks pinned
+SHA-256 values. Docker build verification is still pending on a Docker host.
 Ordinary phone finger photos remain optional private case evidence; no
 fingerprint matching is validated.
 The gateway now has private encrypted vector storage, candidate-limited
 readback and a durable embedding worker queue. The worker is not deployed or
-tested against real S3 storage yet.
+tested against real S3 storage yet. Private PostgreSQL candidate retrieval,
+contact-free evidence scoring, and audited admin triage are now in the pinned
+gateway. All matching routes remain disabled by default in deployment.
 
 ## Current feature work
 
@@ -47,6 +51,8 @@ server, gateway, agent, and MCP server in one container. The three Python
 services bind only to `127.0.0.1`; Next.js alone listens on Render's public
 `PORT`. The gateway runs the found-report and report-only migrations against Neon before any
 service starts. Layerbase Redis and Groq remain external.
+The root Docker context includes the pinned `bundle/` submodules while ignoring
+nested dependencies, build outputs, local model files, and `.env` secrets.
 
 In Render, create a **new Blueprint** from the `feat/single-container-render`
 branch and set **Blueprint Path** to `render-single.yaml`. This is separate from

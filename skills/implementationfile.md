@@ -287,3 +287,7 @@ Pre-fix sessions with an open found draft ID are recognized by the intent
 guard, so retrying a location in that session also advances intake.
 Recovery uses the current missing field for a specific question when prior
 assistant wording is absent from the stored state.
+An optional isolated biometric Dockerfile and checksum-verified model fetcher
+are prepared. The current Docker host is unavailable, so image build and
+runtime startup are not yet verified. The single-container Docker context now
+includes pinned submodules and excludes nested local secrets and build outputs.
