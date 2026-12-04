@@ -89,6 +89,8 @@ this Windows host because Docker is unavailable here.
 - [x] Delete linked images on missing-case closure or registration withdrawal before child details are removed. A synthetic Neon test verified closure tombstones and cleanup; 53 gateway tests pass.
 - [x] Support active encryption key rotation with an old-key readback ring; tests verify old assets remain readable only while their old key is configured.
 - [ ] Verify provider backup/version expiry and re-encrypt or delete assets before retiring an old key. Add a reviewed public privacy/consent explanation and end-to-end browser checks.
+  - [x] Rehearse the gated FastAPI HTTP upload, admin no-store readback and deletion routes with synthetic media against real R2 and Neon. Privacy acknowledgement was required; the test used an injected session receipt.
+  - [ ] Verify the visible browser/session journey, provider bucket lock/lifecycle/backup settings, and old-key retirement procedure before enabling uploads.
 - [ ] Design private photo consent, access, deletion and retention before capture; accept images only from authorized case workflows. Verify file type and bytes, remove unnecessary metadata, and use private storage.
 - [ ] Build an isolated embedding service with versioned model and vector format. Store embeddings separately from public report receipts; support deletion when the source record closes.
   - [x] Prepare an opt-in private model image with commit-pinned, SHA-256-verified OpenCV files. Model fetch behavior and local pinned files were verified; Docker runtime build remains open.
