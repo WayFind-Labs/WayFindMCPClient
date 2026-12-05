@@ -19,15 +19,20 @@ The worker code has a durable lease/retry path and passed a synthetic
 adult-sample R2/Neon rehearsal. It remains undeployed pending browser and
 deployment validation and child-specific evaluation.
 
-## Private image boundary (3 December 2026)
+## Private image boundary (5 December 2026)
 
 Photo uploads remain disabled in deployment. The pinned gateway encrypts
 normalized images before S3-compatible storage only after a committed report
-and explicit acknowledgement. A finger photo is not a verified fingerprint
-scan. No biometric match or identity claim is active. Do not enable uploads
-until Render secrets, provider backup expiry, old-key retirement and a visible
-browser check are ready. A private R2 bucket and local key passed synthetic
-ciphertext upload, readback and deletion tests.
+and explicit acknowledgement. The three slots are face, left hand, and right
+hand; neither face nor fingerprint matching runs in the local upload flow.
+Public deployment stays off until Render secrets, provider backup expiry,
+old-key retirement, and camera-equipped device checks are ready. A synthetic
+three-photo browser upload, readback after refresh, and cleanup passed against
+private R2 and Neon.
+The single-container launcher excludes R2 and encryption secrets from web,
+agent and MCP process environments. Both Render configurations keep image
+uploads and biometric/matching flags off until runtime secrets and device
+checks are complete.
 The pinned gateway purges linked images on found/missing closure and
 registration withdrawal.
 

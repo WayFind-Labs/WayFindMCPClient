@@ -22,10 +22,12 @@ gateway. All matching routes remain disabled by default in deployment.
 The private image foundation is now pinned in the gateway and frontend
 submodules. A report-bound upload route normalizes and encrypts images before
 S3-compatible storage; the receipt UI is prepared behind a separate default-off
-flag. Neither deployment enables image uploads. A private R2 bucket and
-encryption key are configured locally; synthetic ciphertext upload, readback,
-and deletion passed. Render secrets, provider backup expiry, old-key retirement,
-and a visible browser journey are still required. All three
+flag. The local prototype enables three photo slots—face, left hand, and right
+hand—without matching. Public deployment still leaves uploads off. A private
+R2 bucket and encryption key are configured locally; a real browser session
+uploaded three synthetic images and restored their filled slots after refresh.
+Render secrets, provider backup expiry, old-key retirement, and live camera
+capture on a device remain open. All three
 case types now purge linked images before removing child details. See the
 [private media design](bundle/gateway/docs/PRIVATE_MEDIA_DESIGN.md).
 
@@ -85,6 +87,17 @@ after 15 minutes idle; four processes might exceed that memory limit. This
 package is for a temporary demo, not a continuously available child-safety
 service. No credentials are stored in the image or Git history.
 
+Private three-photo upload is enabled only in the local prototype for now.
+For a single-container image after the remaining rollout checks, build with
+`--build-arg NEXT_PUBLIC_ENABLE_PRIVATE_MEDIA_UPLOADS=true`, set
+`ENABLE_PRIVATE_MEDIA_UPLOADS=true`, and supply the six `MEDIA_*` values shown
+in [`.env.single.example`](.env.single.example). The launcher passes those
+values only to the gateway process. Keep `ENABLE_BIOMETRIC_EMBEDDINGS` and
+`ENABLE_CANDIDATE_RETRIEVAL` false for image-only intake. Both public upload
+flags default false in [`render-single.yaml`](render-single.yaml).
+Use a bucket-scoped Object Read & Write token for the app, not the temporary
+admin-level credential used to inspect bucket settings.
+
 ## Temporary Render deployment
 
 [`render.yaml`](render.yaml) creates four Docker services from the three Wayfind
@@ -93,6 +106,10 @@ server are private services on Render's network. The web app forwards `/api/*`
 to the gateway, so the browser uses one origin. The gateway applies the
 idempotent found-report and report-only migrations at startup. Neon PostgreSQL and Layerbase
 Redis remain external managed services.
+The four-service Blueprint also leaves both media flags false and declares
+private gateway storage secrets. Enable the frontend build flag and gateway
+runtime flag together only after filling those secrets and checking the
+deployed upload path. No media credentials belong on the frontend service.
 
 Create a Render Blueprint from the branch containing `render.yaml`.
 Connect all three GitHub repositories to the same Render workspace.

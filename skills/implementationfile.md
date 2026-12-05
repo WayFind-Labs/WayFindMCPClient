@@ -15,10 +15,17 @@ evaluation remains open in the canonical plan.
 
 The pinned gateway has migration 003, a report-bound raw image upload route,
 metadata stripping, AES-GCM encryption, and S3-compatible ciphertext storage.
-The pinned frontend has an optional acknowledged face/finger photo UI. Both
-flags remain off in deployment. Private R2 storage, a local encryption key,
-and synthetic ciphertext upload/readback/deletion passed. Render secrets,
-provider backup expiry, old-key retirement and a visible browser check remain.
+The pinned frontend has optional acknowledged face, left-hand, and right-hand
+photo slots with camera framing guides and a file picker fallback. The gateway
+enforces one active image per slot in migration 011 and restores slot status
+through a session-bound GET. A synthetic three-photo browser upload and refresh
+passed against private R2 and Neon, then test data was removed. Public deployment
+flags remain off. Render secrets, provider backup expiry, old-key retirement,
+and live camera capture on a device remain.
+Both Docker web builds accept a default-off private-media UI build argument.
+The single-container launcher requires media secrets when image mode is on and
+passes them only to the gateway. The single- and four-service Render templates
+keep image and matching flags off by default.
 A key ring
 supports active-key rotation with old-key readback. Found/missing closure
 and registration withdrawal purge linked encrypted objects. No matching is active.

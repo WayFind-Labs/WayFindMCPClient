@@ -15,6 +15,13 @@ ROOT = Path("/workspace")
 SECRETS = {
     "DATABASE_URL", "REDIS_URL", "GROQ_API_KEY", "SECRET_KEY",
     "SHELTER_BACKEND_API_KEY", "ADMIN_API_KEY",
+    "MEDIA_ENCRYPTION_KEY", "MEDIA_ENCRYPTION_KEY_ID", "MEDIA_DECRYPTION_KEYS",
+    "MEDIA_S3_ENDPOINT", "MEDIA_S3_BUCKET", "MEDIA_S3_ACCESS_KEY",
+    "MEDIA_S3_SECRET_KEY",
+}
+BASE_REQUIRED = {
+    "DATABASE_URL", "REDIS_URL", "GROQ_API_KEY", "SECRET_KEY",
+    "SHELTER_BACKEND_API_KEY",
 }
 CHILDREN: list[tuple[str, subprocess.Popen[bytes]]] = []
 
@@ -60,10 +67,19 @@ def stop_all(*_args: object) -> None:
 
 
 def main() -> int:
-    missing = sorted(key for key in SECRETS - {"ADMIN_API_KEY"} if not os.environ.get(key))
+    missing = sorted(key for key in BASE_REQUIRED if not os.environ.get(key))
     if missing:
         print(f"Missing required environment variables: {', '.join(missing)}", file=sys.stderr)
         return 2
+    if os.environ.get("ENABLE_PRIVATE_MEDIA_UPLOADS", "false").lower() == "true":
+        media_required = {
+            "MEDIA_ENCRYPTION_KEY", "MEDIA_ENCRYPTION_KEY_ID", "MEDIA_S3_ENDPOINT",
+            "MEDIA_S3_BUCKET", "MEDIA_S3_ACCESS_KEY", "MEDIA_S3_SECRET_KEY",
+        }
+        media_missing = sorted(key for key in media_required if not os.environ.get(key))
+        if media_missing:
+            print(f"Missing private media environment variables: {', '.join(media_missing)}", file=sys.stderr)
+            return 2
     if os.environ["SECRET_KEY"] == "changeme-jwt-secret" or os.environ["SHELTER_BACKEND_API_KEY"] == "changeme-dev-secret":
         print("Replace the development secrets before starting", file=sys.stderr)
         return 2
@@ -83,8 +99,11 @@ def main() -> int:
     try:
         gateway_env = service_env(
             "DATABASE_URL", "REDIS_URL", "SECRET_KEY", "SHELTER_BACKEND_API_KEY", "ADMIN_API_KEY",
+            "MEDIA_ENCRYPTION_KEY", "MEDIA_ENCRYPTION_KEY_ID", "MEDIA_DECRYPTION_KEYS",
+            "MEDIA_S3_ENDPOINT", "MEDIA_S3_BUCKET", "MEDIA_S3_ACCESS_KEY", "MEDIA_S3_SECRET_KEY",
             AGENT_SERVICE_URL="http://127.0.0.1:8000", CORS_ORIGINS="[]",
-            ENABLE_DEFERRED_FEATURES="false",
+            ENABLE_DEFERRED_FEATURES="false", ENABLE_BIOMETRIC_EMBEDDINGS="false",
+            ENABLE_CANDIDATE_RETRIEVAL="false",
         )
         subprocess.run([gateway_python, "-m", "db.migrate"], cwd=gateway_dir, env=gateway_env, check=True)
 

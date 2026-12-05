@@ -26,8 +26,13 @@ R2 storage and Neon; the worker is not deployed.
 The pinned gateway stores only normalized encrypted image bytes in a private
 S3-compatible bucket and private metadata in Neon. Its report-bound upload
 route requires a live session receipt and acknowledgement. The pinned frontend
-offers optional face/finger image inputs only when its separate flag is on.
-Both deployment flags stay off pending real storage and closure tests.
+offers optional face, left-hand, and right-hand image slots only when its
+separate flag is on. Migration 011 enforces one active image per slot, and a
+session-bound GET restores filled slot names. The local prototype flag is on;
+public deployment flags stay off pending Render secrets and live camera checks.
+`Dockerfile.single` and the frontend Dockerfile expose a default-off image
+upload build argument. `single_container.py` passes media keys and object-store
+credentials only to the gateway process; matching flags stay off.
 Found/missing closure and registration withdrawal block new image writes and
 purge linked encrypted objects before child details are removed.
 The gateway supports a configured old-key ring for admin readback after an
