@@ -8,6 +8,11 @@ description: >
 
 # Wayfind — Master Architecture Reference
 
+The report-only registration node checks the 0–18 child-age contract before
+showing a confirmation request or calling the MCP write tool. The public
+single-container Next.js service exposes `GET /health` as HTTP 200 plain-text
+`ok`; Render uses that route for process liveness.
+
 ## Isolated face embedding experiment
 
 `biometrics/face_embedding.py` checks pinned YuNet/SFace model digests, requires

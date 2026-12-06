@@ -133,6 +133,8 @@ async def report_only_intake(state: WayfindState) -> dict[str, Any]:
 
     form = state.get("last_form_data") or {}
     if form.get("confirm_report_only") is True:
+        if kind == "registration" and isinstance(draft.get("child_age"), int) and draft["child_age"] > 18:
+            return {"agent_events": existing_events + [{"type": "error", "message": "Advance registration is for children aged 18 or younger. If the age is mistaken, please correct it in chat. If the age is correct, this flow cannot register them."}]}
         if form.get("draft_id") != draft_id or _next_field(kind, draft, skipped):
             return {"agent_events": existing_events + [{"type": "error", "message": "This draft changed. Please review the latest details."}]}
         mcp = get_mcp_client()
@@ -187,6 +189,20 @@ async def report_only_intake(state: WayfindState) -> dict[str, Any]:
             draft.update(updates)
         except Exception:
             return {"agent_events": existing_events + [{"type": "error", "message": "I could not understand that reply. Your draft is safe; please try again."}]}
+
+    if kind == "registration" and isinstance(draft.get("child_age"), int) and draft["child_age"] > 18:
+        return {
+            "report_only_kind": kind,
+            "report_only_draft": draft,
+            "report_only_draft_id": draft_id,
+            "report_only_skipped": skipped,
+            "last_form_data": None,
+            "agent_events": existing_events + [{
+                "type": "assistant_message",
+                "content": "Advance registration is for children aged 18 or younger. If the age is mistaken, please correct it in chat. If the age is correct, this flow cannot register them.",
+                "draft_id": draft_id,
+            }],
+        }
 
     field = _next_field(kind, draft, skipped)
     updates = {

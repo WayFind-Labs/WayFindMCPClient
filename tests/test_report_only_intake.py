@@ -93,6 +93,34 @@ async def test_report_write_failure_keeps_draft_open():
 
 
 @pytest.mark.asyncio
+async def test_overage_registration_requests_correction_before_confirmation():
+    state = initial_state("synthetic-overage-session")
+    state.update(
+        intent=Intent.REGISTER_CHILD, report_only_kind="registration",
+        report_only_draft_id="draft-overage", user_prompt="",
+        report_only_draft={
+            "child_name": "Synthetic Adult", "child_age": 21,
+            "guardian_name": "Synthetic Guardian", "guardian_phone": "+92 300 1234567",
+        },
+        report_only_skipped=["identifying_features"],
+    )
+    mcp = MagicMock(submit_advance_registration=AsyncMock())
+    set_mcp_client(mcp)
+    review = await report_only_intake(state)
+    assert review["agent_events"][0]["type"] == "assistant_message"
+    assert "18 or younger" in review["agent_events"][0]["content"]
+    assert review["report_only_draft"]["child_age"] == 21
+
+    state.update(review)
+    state["agent_events"] = []
+    state["last_form_data"] = {"confirm_report_only": True, "draft_id": "draft-overage"}
+    rejected = await report_only_intake(state)
+    assert rejected["agent_events"][0]["type"] == "error"
+    assert "18 or younger" in rejected["agent_events"][0]["message"]
+    mcp.submit_advance_registration.assert_not_awaited()
+
+
+@pytest.mark.asyncio
 async def test_graph_can_route_new_journey_without_old_search(monkeypatch):
     monkeypatch.setattr("agent.graph.get_settings", lambda: SimpleNamespace(
         enable_report_only_intakes=True, enable_deferred_features=False,

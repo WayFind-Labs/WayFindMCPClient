@@ -6,7 +6,7 @@ services:
     dockerfilePath: ./Dockerfile.single
     plan: free
     region: ohio
-    healthCheckPath: /
+    healthCheckPath: /health
     envVars:
       - key: DATABASE_URL
         sync: false

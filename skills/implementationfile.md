@@ -1,5 +1,10 @@
 # Wayfind — Master Implementation Plan
 
+The single-container public Next.js server now has `GET /health` returning
+HTTP 200 `ok`, and `render-single.yaml` uses it for liveness. Advance
+registration asks users to correct ages above 18 before confirmation; the
+draft stays open and no MCP submission occurs for that invalid age.
+
 ## Isolated face embedding experiment
 
 `biometrics/` contains a versioned, checksum-pinned YuNet/SFace embedding

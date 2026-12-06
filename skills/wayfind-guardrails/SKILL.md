@@ -7,6 +7,10 @@ description: >
 
 # Wayfind — Safety, Privacy & Operational Guardrails
 
+Advance registration accepts child ages 0–18. If a draft says 21 or another
+age above 18, the agent keeps the draft open and asks for a correction before
+confirmation; it must not claim the registration was recorded.
+
 ## Face embedding experiment
 
 The isolated embedding endpoint is not public or deployed. It emits an

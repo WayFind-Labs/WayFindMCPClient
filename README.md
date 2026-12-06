@@ -56,6 +56,8 @@ server, gateway, agent, and MCP server in one container. The three Python
 services bind only to `127.0.0.1`; Next.js alone listens on Render's public
 `PORT`. The gateway runs the found-report and report-only migrations against Neon before any
 service starts. Layerbase Redis and Groq remain external.
+The public `GET /health` endpoint returns HTTP 200 with `ok` for Render's
+liveness check. The internal services have separate readiness checks.
 The root Docker context includes the pinned `bundle/` submodules while ignoring
 nested dependencies, build outputs, local model files, and `.env` secrets.
 
@@ -81,7 +83,7 @@ docker build -f Dockerfile.single -t wayfind-single .
 docker run --rm -p 10000:10000 --env-file .env.single wayfind-single
 ```
 
-Open `http://localhost:10000` and check `/api/ready` before a synthetic test.
+Open `http://localhost:10000/health` before a synthetic test.
 Render Free has 512 MB RAM, a shared monthly free-hour allowance, and sleeps
 after 15 minutes idle; four processes might exceed that memory limit. This
 package is for a temporary demo, not a continuously available child-safety
